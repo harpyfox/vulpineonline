@@ -29,7 +29,7 @@ def load(env: Environment, name: str, compiled_globals) -> (Template, dict):
     """Load a template and its metadata by name."""
 
     # logger.debug(f"load {env}, {name}, {compiled_globals}")
-    
+
     if not name.endswith(TEMPLATE_EXT):
         # logger.debug(f"{name:36} -- not a template file\n")
         return (None, None)
@@ -62,7 +62,7 @@ def load(env: Environment, name: str, compiled_globals) -> (Template, dict):
     if href.name != "":
         href_str = href_str + "/" # add trailing slash to folder index files
     metadata["href"] = href_str
-    
+
     logger.debug(f"{metadata=!r}\n")
 
     code = env.compile(content_raw, name, filename)
@@ -131,7 +131,7 @@ f"""initialised Environment
     index_values = []
     for k, v in index.items():
         index_values.append(v)
-    
+
     for (template, metadata) in index.items():
         try:
             source = metadata["template_path"]
@@ -158,16 +158,16 @@ LOG_LEVEL = logging.INFO
 GLOBALS: dict = {
     "site": {
         "title": "VULPINE ONLINE",
-        "author": "harper fox",
+        "author": "Harper Fox",
         "domain": "vulpineonline.com",
         "canonical": "https://www.vulpineonline.com",
-        "version": (2, 0, 1),
+        "version": (3, 0, 0),
     },
     "renderer": {
-        "root_dir": "public/", 
-        "template_dir": "public/", 
+        "root_dir": "public/",
+        "template_dir": "public/",
         "template_ext": "j2",
-        "timestamp": -1 
+        "timestamp": -1
     }
 }
 ROOT_DIR: str = GLOBALS["renderer"]["root_dir"]
@@ -181,10 +181,12 @@ def filter_pathjoin(s, b):
     p = Path(s, b)
     return p
 
-
+def filter_intersect(a, b):
+    return set(a).intersection(b)
 
 custom_filters = {
     "pathjoin": filter_pathjoin,
+    "intersect": filter_intersect,
 }
 
 def test_has_tag(value: list[str], tag: str):

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <defs>
+        <filter id="deboss" filterUnits="userSpaceOnUse">
+            <!-- inner shadow -->
+            <feComponentTransfer
+                in="SourceAlpha">
+                <feFuncR type="table" tableValues="0 0"></feFuncR>
+                <feFuncG type="table" tableValues="0 0"></feFuncG>
+                <feFuncB type="table" tableValues="0 0"></feFuncB>
+                <feFuncA type="table" tableValues="1 0"></feFuncA>
+            </feComponentTransfer>
+
+            <feMorphology
+                operator="dilate"
+                radius="0" />
+
+            <feOffset
+                dx="0"
+                dy="0.5" />
+
+            <feGaussianBlur
+                stdDeviation="0.1" />
+
+            <feComponentTransfer
+                result="Shadow">
+                <feFuncA type="table" tableValues="0 0.5"></feFuncA>
+            </feComponentTransfer>
+
+            <!-- highlight -->
+            <feComponentTransfer
+                in="SourceAlpha">
+                <feFuncR type="table" tableValues="1 1"></feFuncR>
+                <feFuncG type="table" tableValues="1 1"></feFuncG>
+                <feFuncB type="table" tableValues="1 1"></feFuncB>
+                <feFuncA type="table" tableValues="0 1"></feFuncA>
+            </feComponentTransfer>
+            <feOffset
+                dx="0"
+                dy="0.25" />
+            <feGaussianBlur
+                stdDeviation="0.1" />
+            <feComponentTransfer
+                result="Highlight">
+                <feFuncA type="table" tableValues="0 0.5"></feFuncA>
+            </feComponentTransfer>
+
+            <!-- combine -->
+
+            <feComposite
+                in="Shadow"
+                in2="SourceGraphic"
+                operator="atop" />
+            <feMerge>
+                <feMergeNode in="Highlight" />
+                <feMergeNode />
+
+            </feMerge>
+
+
+
+        </filter>
+
+        <filter id="inner-shadow">
+            <feComponentTransfer
+                in="SourceAlpha">
+                <feFuncR type="table" tableValues="0 0"></feFuncR>
+                <feFuncG type="table" tableValues="0 0"></feFuncG>
+                <feFuncB type="table" tableValues="0 0"></feFuncB>
+                <feFuncA type="table" tableValues="1 0"></feFuncA>
+            </feComponentTransfer>
+
+            <feMorphology
+                operator="dilate"
+                radius="0" />
+
+            <feOffset
+                dx="0"
+                dy="0" />
+
+            <feGaussianBlur
+                stdDeviation="0.5" />
+
+            <feComponentTransfer
+                result="Shadow">
+                <feFuncA type="table" tableValues="0 1"></feFuncA>
+            </feComponentTransfer>
+        </filter>
+    </defs>
+    <circle cx="16" cy="16" r="8" fill="#ff00ff" filter="url(#deboss)"/>
+</svg>

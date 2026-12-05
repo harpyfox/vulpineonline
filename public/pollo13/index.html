@@ -7,9 +7,11 @@
 <meta name="color-scheme" content="light dark">
 
 <link rel="stylesheet" href="/layout.css" type="text/css">
+<link rel="stylesheet" href="/print.css" media="print" type="text/css">
+<link rel="stylesheet" href="/default.css" media="screen" type="text/css" title="Default">
 
-<link rel="stylesheet" href="/default.css" title="Default" type="text/css">
-<link rel="alternate stylesheet" href="" title="Classic" type="text/css">
+<link rel="alternate stylesheet" href="/layout.css" type="text/css" title="Layout Only">
+<link rel="alternate stylesheet" href="/print.css" type="text/css" title="Print Friendly">
 
 <link rel="icon" href="img/icon.png" type="image/png" sizes="50x51">
 <link rel="apple-touch-icon" href="img/icon.png" type="image/png" sizes="50x51">
@@ -17,7 +19,7 @@
 
 <title>Pollo 13: Space Race :: VULPINE ONLINE</title>
 <meta name="description" content="motion controlled racer for Google's Fitbit Ace LTE">
-<meta name="author" content="harper fox"> <!-- this element is used for firefox reader author. -->
+<meta name="author" content="Harper Fox"> <!-- this element is used for firefox reader author. -->
 <link rel="canonical" href="https://www.vulpineonline.com/pollo13/">
 
 <meta name="application-name" content="VULPINE ONLINE">
@@ -26,19 +28,19 @@
 
 <meta property="og:title" content="Pollo 13: Space Race">
 <meta property="og:description" content="motion controlled racer for Google's Fitbit Ace LTE">
-<meta property="og:image" content="/thumbnail.webp">
-<meta property="og:url" content="https://www.vulpineonline.com/">
+<meta property="og:image" content="img/pollo-background.png">
+<meta property="og:url" content="https://www.vulpineonline.com/pollo13/">
 <meta property="og:site_name" content="VULPINE ONLINE">
 <meta property="og:type" content="article">
 
 <meta name="twitter:title" content="Pollo 13: Space Race">
 <meta name="twitter:description" content="motion controlled racer for Google's Fitbit Ace LTE">
-<meta name="twitter:image" content="/thumbnail.png">
+<meta name="twitter:image" content="img/pollo-background.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@vulpineonline">
 <meta name="twitter:creator" content="@vulpineonline">
 <meta name="twitter:domain" content="vulpineonline.com">
-<meta name="twitter:url" content="https://www.vulpineonline.com/">
+<meta name="twitter:url" content="https://www.vulpineonline.com/pollo13/">
 
 <!-- Cloudflare Web Analytics -->
 <script defer src="beacon.min.js" data-cf-beacon="{'token': '40db039c866c4d49a7ca87ce6723db6e'}"></script>
@@ -46,60 +48,70 @@
 
 </head>
 <body>
-
     <header role="banner">
-    <a href="/#">
-        <h1>
-            <svg class="logo" xmlns="http://www.w3.org/2000/svg"
-    width="256"
-    height="104">
+        <a class="logo" href="/#">
+    <h1>
+        <svg class="logo"  viewBox="0 0 256 104">
+    <linearGradient id="logo-gradient" x2="0" y2="1">
+        <stop offset="0%" stop-color="oklch(from currentColor calc(l + 0.1) c h)" />
+        <stop offset="100%" stop-color="oklch(from currentColor calc(l - 0.1) c h)" />
+    </linearGradient>
     <use href="/logo.svg#cunt"></use>
 </svg>
 
-        </h1>
-    </a>
-    <p>harper fox's portfolio</p>
-</header>
-
-    <nav>
+    </h1>
+</a>
+<p>Harper Fox's portfolio</p>
+<nav>
     <h2>Navigation</h2>
     <ul>
-        <li><a href="/#artwork">Art</a></li>
-        <li><a href="/#programming">Dev</a></li>
-        <li><a href="/#info">Info</a></li>
+        <li>
+            <a href="/#animation">
+                <span>Anim</span>
+            </a>
+        </li>
+        <li>
+            <a href="/#artwork">
+                <span>Art</span>
+            </a>
+        </li>
+        <li>
+            <a href="/#programming">
+                <span>Dev</span>
+            </a>
+        </li>
+        <li>
+            <a href="/#info">
+                <span>Info</span>
+            </a>
+        </li>
     </ul>
 </nav>
 
+    </header>
 
     <main>
         <article>
 
             <header>
-            <figure>
+                <figure>
     <img src="img/pollo-background.png"></img>
 </figure>
 
-            <h2>Pollo 13: Space Race</h2>
-            <p>motion controlled racer for Google's Fitbit Ace LTE</p>
-            <p><time>2023-02-13</time></p>
-            
-            <dl class="tags">
-                <dt>Tags</dt>
-                <dd>Art</dd>
-                <dd>Blender</dd>
-                <dd>Unity</dd>
-                <dd>Android</dd>
-            </dl>
-            <dl class="tags">
-                <dt>Roles</dt>
-                <dd>Animation Lead</dd>
-                <dd>Technical Art</dd>
-                <dd>Programming</dd>
-            </dl>
-            <dl class="tags">
-                <dt>Client</dt>
-                <dd>Google</dd>
-            </dl>
+                <h2>Pollo 13: Space Race</h2>
+                <p>motion controlled racer for Google's Fitbit Ace LTE</p>
+                <p><time>2023-02-13</time></p>
+
+                <dl class="tags">
+                    <dt>Tags</dt>
+                    <dd>role:Lead Animation</dd>
+                    <dd>role:Technical Art</dd>
+                    <dd>role:Programming</dd>
+                    <dd>client:Google</dd>
+                    <dd>Blender</dd>
+                    <dd>Unity</dd>
+                    <dd>Android</dd>
+                </dl>
             </header>
 
 
@@ -118,15 +130,15 @@ body {
     </nav>
 </aside>
 <figure class="">
+
+    <video
+    src="img/pollo-showcase.mp4"
     
-    <video 
-    src="img/pollo-showcase.mp4" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -138,15 +150,15 @@ body {
     <h3 id="character">Character</h3>
     <div class="big">
         <figure class="">
+
+    <video
+    src="img/pollo-foxytut.mp4"
     
-    <video 
-    src="img/pollo-foxytut.mp4" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -154,15 +166,15 @@ body {
 </figure>
 
         <figure class="">
+
+    <video
+    src="img/pollo-tub.mp4"
     
-    <video 
-    src="img/pollo-tub.mp4" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -171,15 +183,15 @@ body {
 
     </div>
     <figure class="">
+
+    <video
+    src="img/pollo-chickenselect.mp4"
     
-    <video 
-    src="img/pollo-chickenselect.mp4" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -188,15 +200,15 @@ body {
 
 
     <figure class="">
+
+    <video
+    src="img/pollo-anims.webm"
     
-    <video 
-    src="img/pollo-anims.webm" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -204,15 +216,15 @@ body {
 </figure>
 
     <figure class="">
+
+    <video
+    src="img/pollo-blendtree.webm"
     
-    <video 
-    src="img/pollo-blendtree.webm" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -237,7 +249,7 @@ body {
 </figure>
 
     <p>
-        2 rigs were shared across 5 characters, each with two root bones 
+        2 rigs were shared across 5 characters, each with two root bones
         (one for the character, and one for the vehicle).<br>
         During dialogue and hub world situations, the vehicle was hidden by simply
         scaling its root bone to zero.
@@ -259,15 +271,15 @@ body {
     <h3 id="environment">Environment</h3>
     <div class="big">
         <figure class="">
+
+    <video
+    src="img/pollo-ship.mp4"
     
-    <video 
-    src="img/pollo-ship.mp4" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -275,15 +287,15 @@ body {
 </figure>
 
         <figure class="">
+
+    <video
+    src="img/pollo-dither.webm"
     
-    <video 
-    src="img/pollo-dither.webm" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -292,15 +304,15 @@ body {
 
     </div>
     <figure class="">
+
+    <video
+    src="img/pollo-liftoff.webm"
     
-    <video 
-    src="img/pollo-liftoff.webm" 
-     
-    loading="lazy" 
-    autoplay 
+    loading="lazy"
+    autoplay
     muted
-    controls 
-    loop 
+    controls
+    loop
     playsinline
     disablepictureinpicture></video>
 
@@ -316,14 +328,36 @@ body {
 
 
             <footer>
-            <p>
-                &nbsp;
-            </p>
+                <p>
+                    &nbsp;
+                </p>
             </footer>
         </article>
     </main>
 
     <footer>
+        <dl>
+    <dt>devicePixelRatio</dt>
+    <dd id="devicePixelRatio"></dd>
+    <script>
+let remove = null;
+const output = document.querySelector("#devicePixelRatio");
+
+const updatePixelRatio = () => {
+    remove?.();
+    const query = `(resolution: ${window.devicePixelRatio}dppx)`;
+    const media = matchMedia(query);
+    media.addEventListener("change", updatePixelRatio);
+    remove = () => {
+        media.removeEventListener("change", updatePixelRatio);
+    };
+
+    output.textContent = `${window.devicePixelRatio}`;
+};
+
+updatePixelRatio();
+    </script>
+</dl>
 <style>
 .label {
     font-family: "National Park", sans-serif;
@@ -332,7 +366,6 @@ body {
 
     width: fit-content;
 
-    transform: rotate(-2deg);
     margin-inline-start: auto;
     margin-inline-end: 1em;
     padding: 0.5em;
@@ -415,75 +448,71 @@ body {
 
 }
 </style>
-    <div class="label">
+<div class="label">
 
-        <svg class="logo" xmlns="http://www.w3.org/2000/svg"
-    width="256"
-    height="104">
+    <svg class="logo"  viewBox="0 0 256 104">
+    <linearGradient id="logo-gradient" x2="0" y2="1">
+        <stop offset="0%" stop-color="oklch(from currentColor calc(l + 0.1) c h)" />
+        <stop offset="100%" stop-color="oklch(from currentColor calc(l - 0.1) c h)" />
+    </linearGradient>
     <use href="/logo.svg#cunt"></use>
 </svg>
 
 
-        <div class="modelno-container">
-            Model <span class="modelno">P201</span>
-        </div>
-        
-        <div>
-            <span style="font-weight: bold">&copy;</span> 2026 harper fox<br>
-            Input: 3,000V&#9107;??A, 131W<br>
-            Output: 71W, &infin;W
-            <p style="display: none; font-size: 0.5em;">
-                1 kcal/day = 0.01157407407 cal/sec<br>
-                1 cal/sec = 4.184 J/sec<br>
-                <br>
-                input<br>
-                daily energy requirements for 26yo 81kg female = 2700kcal. (https://www.eatforhealth.gov.au/nutrition-calculators/daily-energy-requirements-calculator)<br>
-                2700 kcal/day<br>
-                112.5 kcal/hr<br>
-                0.03125 kcal/sec<br>
-                31.25 cal/sec<br>
-                130.75 J/sec<br>
-                131 W<br>
-                <br>
-                output<br>
-                harper's basal metabolic rate @ 2026/08/27 = 1464 kcal.<br>
-                1464 kcal/day<br>
-                61 kcal/hr<br>
-                0.01694 kcal/sec<br>
-                16.94 cal/sec<br>
-                70.88 J/sec<br>
-                71 W<br>
-            </p>
-        </div>
-
-        <div class="mark-container">
-            <img src="/img/ce-mark_210x150.png" class="icon inverted" alt="CE mark">
-            <img src="/img/RCM_0.png" class="icon inverted" alt="Regulatory Compliance Mark">
-            <img src="/img/WEEE_symbol.svg" class="icon inverted" alt="WEEE mark">
-        </div>
-        
-        <div class="origin-container">
-            <span style="text-align: end;">
-                Made in<br>
-                Australia
-            </span>
-        </div>
-
-        <div class="serialno-container">
-            S/N <span class="serialno">P201T1790156725</span>
-        </div>
-
-        <img src="/img/barcode.png" class="barcode sticker">
-
+    <div class="modelno-container">
+        Model <span class="modelno">P300</span>
     </div>
-    
- 
-</footer>
 
-<!-- Cloudflare Web Analytics -->
-<script defer src="beacon.min.js" data-cf-beacon="{'token': '40db039c866c4d49a7ca87ce6723db6e'}"></script>
-<!-- End Cloudflare Web Analytics -->
+    <div>
+        <span style="font-weight: bold">&copy;</span> 2026 Harper Fox<br>
+        Input: 3,000V&#9107;??A, 131W<br>
+        Output: 71W, &infin;W
+        <p style="display: none; font-size: 0.5em;">
+            1 kcal/day = 0.01157407407 cal/sec<br>
+            1 cal/sec = 4.184 J/sec<br>
+            <br>
+            input<br>
+            daily energy requirements for 26yo 81kg female = 2700kcal. (https://www.eatforhealth.gov.au/nutrition-calculators/daily-energy-requirements-calculator)<br>
+            2700 kcal/day<br>
+            112.5 kcal/hr<br>
+            0.03125 kcal/sec<br>
+            31.25 cal/sec<br>
+            130.75 J/sec<br>
+            131 W<br>
+            <br>
+            output<br>
+            harper's basal metabolic rate @ 2026/08/27 = 1464 kcal.<br>
+            1464 kcal/day<br>
+            61 kcal/hr<br>
+            0.01694 kcal/sec<br>
+            16.94 cal/sec<br>
+            70.88 J/sec<br>
+            71 W<br>
+        </p>
+    </div>
 
+    <div class="mark-container">
+        <img src="/img/ce-mark_210x150.png" class="icon inverted" alt="CE mark">
+        <img src="/img/RCM_0.png" class="icon inverted" alt="Regulatory Compliance Mark">
+        <img src="/img/WEEE_symbol.svg" class="icon inverted" alt="WEEE mark">
+    </div>
+
+    <div class="origin-container">
+        <span style="text-align: end;">
+            Made in<br>
+            Australia
+        </span>
+    </div>
+
+    <div class="serialno-container">
+        S/N <span class="serialno">P300T1796453678</span>
+    </div>
+
+    <img src="/img/barcode.png" class="barcode sticker">
+
+</div>
+
+    </footer>
 
 </body>
 </html>

@@ -1,16 +1,20 @@
 {
 }
-{% import "macros.html.j2" as macros %}
+{% set title = site.title %}
+{% set description = "Portfolio website of Harper Fox, an animator and game developer from Melbourne, Australia" %}
+{% set image = "/thumbnail.webp" %}
+
+{% import "macros.html.j2" as macros with context %}
 
 {% macro card(href, title, summary, img, date, class="") %}
 <article class="card {{ class }}">
     <header>
-        <a href="{{ href }}">
-            {{ macros.figure_img(img) }}
-        </a>
-        
+        {{ macros.figure_img(img) }}
         <h3>
-            <a href="{{ href }}">{{ title }}</a>
+            <a href="{{ href }}">
+                {{ title }}
+                <div aria-hidden="true"></div>
+            </a>
         </h3>
     </header>
     <p>{{ summary }}</p>
@@ -20,7 +24,10 @@
     </footer>
     {% endif %}
 </article>
+
+
 {% endmacro %}
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -47,7 +54,7 @@
         --win95-border: solid 2px #000000;
         --win95-outset: inset -2px -2px 0px 0px #000000, inset 2px 2px 0px 0px #FFFFFF, inset -4px -4px 0px 0px #808080, inset 4px 4px 0px 0px #DFDFDF;
         --win95-inset: inset -2px -2px 0px 0px #FFFFFF, inset 2px 2px 0px 0px #000000, inset -4px -4px 0px 0px #DFDFDF, inset 4px 4px 0px 0px #808080;
-        
+
         image-rendering: pixelated;
         font-family: 'Pixelated MS Sans Serif', 'MS Sans Serif', 'Arial', sans-serif;
         font-size: 11px;
@@ -126,8 +133,9 @@
 
 </head>
 <body>
-    {{ macros.header() }}
-    {{ macros.nav() }}
+    <header role="banner">
+        {{ macros.header() }}
+    </header>
 
     <main>
         {# <section id="reel" class="carousel">
@@ -145,14 +153,14 @@
             <p>eh?</p>
             <p>pick a selection of REALLY good stuff and lay them out nicely?</p>
             <p>like best of the best. full power harperfox. </p>
-        
+
         </section> #}
 
         {% set _ = index.append({
             "title": "ftx",
             "description": "blender addon with my personal tools, scripts, and timesavers",
             "date": "2025-06-01",
-            "tags": [],
+            "tags": [ "role:Programming" ],
             "image": "/misc/img/autorender.webp",
             "href": "https://github.com/harpyfox/ftx",
         }) %}
@@ -160,7 +168,7 @@
             "title": "tinyfox",
             "description": "my neocities website with lots of fun animations and some WebGL experiments &#x141b;",
             "date": "2022-10-01",
-            "tags": [],
+            "tags": [ "role:Programming" ],
             "image": "/img/neocities_512x273.jpg",
             "href": "https://tinyfox.neocities.org/",
         }) %}
@@ -173,66 +181,38 @@
             "href": "/webgpu/samples/lab-ts/",
         }) %}
 
-        {% set new = [
-            "/tmosi/", 
-            "/inktober2025/", 
-            "/reptilian/"
-        ]%}
-        
-        <section id="artwork">
-            <h2>Artwork</h2>
+        {% set classes = {
+            "/constellar/": "badge-new",
+            "/hsalpha/": "badge-update",
+        }%}
+
+
+
+        {% macro cards(tags) %}
+        {% for metadata in index|selectattr("date")|sort(reverse=True, attribute="date") if metadata.tags | intersect(tags) %}
+            {{ card(
+                metadata.href,
+                metadata.title,
+                metadata.description,
+                metadata.href|pathjoin(metadata.image),
+                metadata.date,
+                class=classes.get(metadata.href, ""),
+            ) }}
+            {% endfor %}
+        {% endmacro %}
+
+
+        <section aria-labelledby="animation">
+            <h2 id="animation">Animation</h2>
             <div class="cards">
-                {% for metadata in index|selectattr("date")|sort(reverse=True, attribute="date") if "Art" in metadata.tags %}
-                    {{ card(
-                        metadata.href, 
-                        metadata.title, 
-                        metadata.description, 
-                        metadata.href|pathjoin(metadata.image), 
-                        metadata.date,
-                        class="badge-new" if metadata.href in new else ""
-                    ) }}
-                {% endfor %}
-            
-                {# <article class="card">
-                    <a class="big" href="/misc/">
-                        <img src="/img/recyclebinfull32.png" class="icon96">
-                        <h3>Recycle Bin</h3>
-                        <p>?? GB</p>
-                    </a>
-                </article> #}
-            
-                {# <article class="card">
-                    <script>
-                        let s = 1;
-                    </script>
-                    <a href="/"
-                        onclick="event.preventDefault();let c=this.getAttribute('click')??0;c++;this.setAttribute('click', c);document.getElementById('here').style.fontSize=`${1+c/10}em`;">
-                        <img src="/thumbnail.webp">
-                        <img class="icon badge" src="img/ie-icon.svg">
-                        <h3>this website</h3>
-                    </a>
-                    <p id="here">you are here</p>
-                    <time>July 2025 - Present</time>
-                </article> #}
-            
-            
-                {# <div><img src="/misc/img/harper.webp" loading="lazy"></div> #}
+                {{ cards([ "role:Animation", "role:Lead Animation" ]) }}
             </div>
         </section>
 
-        <section id="programming">
-            <h2>Programming</h2>
+        <section aria-labelledby="artwork">
+            <h2 id="artwork">Art</h2>
             <div class="cards">
-                {% for metadata in index|selectattr("date")|sort(reverse=True, attribute="date") if "Dev" in metadata.tags %}
-                    {{ card(
-                        metadata.href, 
-                        metadata.title, 
-                        metadata.description, 
-                        metadata.href|pathjoin(metadata.image), 
-                        metadata.date,
-                        class="badge-new" if metadata.href in new else ""
-                    ) }}
-                {% endfor %}
+                {{ cards([ "role:Art", "role:3D Art" ]) }}
 
                 <div class="win95" style="display: flex; flex-flow: column; align-items: center;">
                     <div class="titlebar">
@@ -247,6 +227,37 @@
                     <p style="text-align: center; margin-top: auto;">There is no reward.</p>
                     <button style="width: 128px; margin: 16px;"><span>OK</span></button>
                 </div>
+
+                {# <article class="card">
+                    <a class="big" href="/misc/">
+                        <img src="/img/recyclebinfull32.png" class="icon96">
+                        <h3>Recycle Bin</h3>
+                        <p>?? GB</p>
+                    </a>
+                </article> #}
+
+                {# <article class="card">
+                    <script>
+                        let s = 1;
+                    </script>
+                    <a href="/"
+                        onclick="event.preventDefault();let c=this.getAttribute('click')??0;c++;this.setAttribute('click', c);document.getElementById('here').style.fontSize=`${1+c/10}em`;">
+                        <img src="/thumbnail.webp">
+                        <img class="icon badge" src="img/ie-icon.svg">
+                        <h3>this website</h3>
+                    </a>
+                    <p id="here">you are here</p>
+                    <time>July 2025 - Present</time>
+                </article> #}
+            </div>
+        </section>
+
+        <section aria-labelledby="programming">
+            <h2 id="programming">Programming</h2>
+            <div class="cards">
+                {{ cards([ "role:Programming", "role:Technical Art", "role:UX Design" ]) }}
+
+
 
                 <style>
 .monitor {
@@ -267,7 +278,7 @@
     #etco2-waveform, #etco2 {
         color: #ffffff;
     }
-    
+
 }
                 </style>
                 <div class="monitor">
@@ -301,41 +312,51 @@
             </div>
         </section>
 
-        <section id="info">
-            <h2>Info</h2>
-            <figure>
-                <img src="/misc/img/harper.webp" loading="lazy">
-            </figure>
-            <section id="about">
-                <h3>About</h3>
-                <p>Harper is an animator and technical artist from Melbourne, Australia.</p>
+        <section class="info" aria-labelledby="info">
+            <h2 id="info">Info</h2>
+            {# {{ macros.figure_img("/misc/img/harper.webp", "Harper Fox")}} #}
+            {{ macros.figure_img("/img/20260830_174424.jpg")}}
+
+
+            <section aria-labelledby="about">
+                <h3 id="about">About</h3>
+                <p>Harper is an animator and game developer from Melbourne, Australia.</p>
                 <p>
-                    it is her belief that if there is a meaning to life, its to create things. the australian
-                    video games industry, however, doesn't agree.
+                    she believes if there is a meaning to life, its to make art.<br>
+                    <small>food is a close second.</small>
                 </p>
+                <p>
+                    she is enraptured by the dance between a player and a game. like a pilot and their craft,
+                    the game as a flawed extension of a player's body, their beautifully biased interface to a world
+                    unlike our own.
+                </p>
+                <p style="display: none">
+                    her animation strives to feel
+                    as natural and responsive as moving a limb;
+                    as painful and sluggish as a morning with the flu;
+                    as perfect and precise as a rehearsed performance;
+                    as frail and unsteady as a fledgeling bird.
+                </p>
+
                 <p>
                     she misses the early 2010s internet and believes modern JavaScript was a mistake, as
                     if it's <span style="position: relative; padding-right: 2ch;"><img src="/img/get_adobe_flash_player.png" style="position: absolute; left: 2em; top: -0.25em;">predecessor&nbsp;&nbsp;&nbsp;</span> was
                     any better.
                 </p>
-                {{ macros.figure_img("/img/pepper.webp") }}
+                {{ macros.figure_img("/img/pepper.webp", "Pepper the green-cheeked conure") }}
             </section>
-            <section id="contact">
-                <h3>Contact</h3>
+            <section aria-labelledby="contact">
+                <h3 id="contact">Contact</h3>
                 <div style="display: flex;">
                     <a class="big" href="mailto:harper.iro@gmail.com">
                         <img class="favicon" src="/img/email-favicon.ico">
                         <span>Mail</span>
                     </a>
-                    <a class="big" href="https://bsky.app/profile/vulpineonline.com">
-                        <img class="favicon" src="/img/bluesky-favicon.png">
-                        <span>Bluesky</span>
-                    </a>
                     <a class="big" href="https://www.linkedin.com/in/vulpineonline/">
                         <img class="favicon" src="/img/linkedin-favicon.ico">
                         <span>LinkedIn</span>
                     </a>
-                    <a style="display: none" class="big" href="/downloads/HarperFox_CV26.pdf/">
+                    <a class="big" href="/downloads/HarperFoxCV.pdf" download>
                         <img class="favicon" src="/img/rtf32.png">
                         <span>CV.pdf</span>
                     </a>
@@ -343,6 +364,12 @@
                 <details>
                     <summary>more</summary>
                     <ul>
+                        <li>
+                            <a href="https://bsky.app/profile/vulpineonline.com">
+                                <img class="favicon" src="/img/bluesky-favicon.png">
+                                <span>Bluesky</span>
+                            </a>
+                        </li>
                         <li>
                             <a href="https://github.com/harpyfox">
                                 <img class="favicon inverted" src="/img/github-favicon.ico">
@@ -369,15 +396,15 @@
                         </li>
                     </ul>
                 </details>
-                
+
             </section>
-        
+
         </section>
 
-        <section id="experience">
-            <h2>Experience</h2>
-            <section id="employment">
-                <h3>Employment</h3>
+        <section class="experience" aria-labelledby="experience" style="display: none">
+            <h2 id="experience">Experience</h2>
+            <section aria-labelledby="employment">
+                <h3 id="employment">Employment</h3>
                 <ol reversed>
                     <li>
                         <p>
@@ -393,7 +420,7 @@
                             <time>June 2025 - Present</time>
                         </p>
                     </li>
-                    
+
                     <li>
                         <p>
                             <img class="favicon" src="img/rc-icon.webp"><span>Robot Circus</span><br>
@@ -403,15 +430,15 @@
                     </li>
                     <li>
                         <p>
-                            <span>miscellaneous retail & kitchenhand jobs</span><br>
-                            <small style="text-transform: uppercase">i don't know who harvey norman is but i reckon he's a wanker</small><br>
+                            <span>usual teenager jobs</span><br>
+                            Sales Assistant / Kitchenhand / Ritual Sacrifice<br>
                             <time>January 2014 - April 2020</time>
                         </p>
                     </li>
                 </ol>
             </section>
-            <section id="education">
-                <h3>Education</h3>
+            <section aria-labelledby="education">
+                <h3 id="education">Education</h3>
                 <ol reversed>
                     <li>
                         <p>
@@ -434,11 +461,13 @@
 
     </main>
 
-    {{ macros.footer() }}
-    
+    <footer>
+        {{ macros.footer() }}
+    </footer>
+
     {# <script src="viewer.js"></script> #}
 
-    
-    
+
+
 </body>
 </html>

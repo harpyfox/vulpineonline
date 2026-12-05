@@ -1,43 +1,46 @@
 {
-    "title": "Wolf Game NEED RELAYOUT",
+    "title": "Wolf Game",
     "description": "third person hack-n-slash vertical slice",
     "date": "2022-06-01",
-    "tags": [ "Art", "Blender", "Unity" ],
+    "tags": [ "role:Animation", "role:Art", "role:Programming", "Blender", "Unity" ],
     "image": "img/thumbnail.jpg",
 
-    "client": "Yo momma",
-    "roles": [ "Solo" ],
 }
-{% extends "post-project.html.j2" %}
+{% extends "post.html.j2" %}
 {% block content %}
 {{ super() }}
-<figure>
-    <ul class="horizontal">
-        <li><img class="icon" src="../img/unity-icon.svg" alt="Unity Engine" role="img"></li>
-        <li><img class="icon" src="../img/blender-icon.svg" alt="Blender" role="img"></li>
-    </ul>
-</figure>
-<figure><video src="img/hsalpha-animshowcase.mp4" preload="none" poster="../img/mediaplayer48.png"></video></figure>
-<section class="gallery">
-    <figure><video src="img/hsalpha-sprintlean.mp4" preload="none" poster="../img/mediaplayer48.png"></video></figure>
-    <figure><video src="img/hsalpha-gameplay.mp4" preload="none" poster="../img/mediaplayer48.png"></video></figure>
-    <figure><video src="img/hsalpha-walljump.mp4" preload="none" poster="../img/mediaplayer48.png"></video></figure>
-</section>
-<section class="gallery">
-    <figure><img src="img/hsalpha-groundattacks.gif" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-dead.gif" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-jogloop.gif" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-sprintloop.gif" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-sprintkick.gif" loading="lazy"></figure>
-</section>
-<section class="gallery">
-    <figure><img src="img/hsalpha-bodyfront.png" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-bodyback.png" loading="lazy"></figure>
-</section>
-<section class="gallery">
-    <figure><img src="img/hsalpha-hp.gif" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-ui.png" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-brackeys.png" loading="lazy"></figure>
-    <figure><img src="img/hsalpha-basketball.png" loading="lazy"></figure>
-</section>
+
+{{ macros.figure_video("img/hsalpha-animshowcase.mp4") }}
+
+{{ macros.figure_video("img/hsalpha-gameplay.mp4") }}
+<div class="big">
+{{ macros.figure_img("img/hsalpha-groundattacks.gif") }}
+{{ macros.figure_img("img/hsalpha-sprintkick.gif") }}
+</div>
+{{ macros.figure_video("img/hsalpha-sprintlean.mp4") }}
+
+
+<div class="big">
+{{ macros.figure_img("img/hsalpha-jogloop.gif") }}
+{{ macros.figure_img("img/hsalpha-sprintloop.gif") }}
+</div>
+
+{{ macros.figure_video("img/hsalpha-walljump.mp4") }}
+{{ macros.figure_img("img/hsalpha-dead.gif") }}
+
+<div class="big">
+{{ macros.figure_img("img/hsalpha-bodyfront.png") }}
+{{ macros.figure_img("img/hsalpha-bodyback.png") }}
+</div>
+
+<div class="big">
+{{ macros.figure_img("img/hsalpha-hp.gif") }}
+{{ macros.figure_img("img/hsalpha-basketball.png") }}
+</div>
+
+<div class="big">
+{{ macros.figure_img("img/hsalpha-ui.png") }}
+{{ macros.figure_img("img/hsalpha-brackeys.png") }}
+</div>
+
 {% endblock %}

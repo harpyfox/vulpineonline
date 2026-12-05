@@ -1,0 +1,497 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+
+    <title>Harper Fox CV</title>
+    <meta name="description" content="...">
+    <meta name="author" content="Harper Fox">
+
+    <link rel="canonical" href="">
+
+    <!-- Cloudflare Web Analytics -->
+    <script defer src="beacon.min.js" data-cf-beacon="{'token': '40db039c866c4d49a7ca87ce6723db6e'}"></script>
+    <!-- End Cloudflare Web Analytics -->
+
+<style>
+@font-face {
+    font-family: "Redaction 35";
+    src: url("/fonts/Redaction_35-Regular.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: "Redaction 35";
+    src: url("/fonts/Redaction_35-Italic.woff2") format("woff2");
+    font-weight: normal;
+    font-style: italic;
+}
+@font-face {
+    font-family: "Redaction 35";
+    src: url("/fonts/Redaction_35-Bold.woff2") format("woff2");
+    font-weight: bold;
+    font-style: normal;
+}
+@page {
+    size: a4 portrait;
+    margin: 0;
+}
+:root {
+    
+
+    
+}
+*, 
+*::before, 
+*::after {
+    box-sizing: border-box;
+}
+html {
+    word-break
+
+}
+body {
+    padding: 0;
+    margin: 0;
+}
+
+article {
+    color-scheme: light;
+    --font-family-text: "Redaction 35", "Georgia", serif;
+    --font-family-heading: "Futura", sans-serif;
+
+    --background: #fff3e1;
+    --foreground: #000000;
+
+    --border: #000000;
+    --primary: #eca850;
+    
+    width: 210mm;
+    height: 297mm;
+    padding: 0.25in 0.5in;
+
+    position: relative;
+
+    column-count: 2;
+    column-gap: 0.5in;
+
+    column-rule-style: dotted;
+    column-rule-width: 2pt;
+    column-rule-color: var(--border);
+
+    font-family: var(--font-family-text);
+    font-size: 12pt;
+    line-height: 1.2;
+
+    list-style-type: square;
+
+    :any-link {
+        color: var(--foreground);
+        text-decoration-line: underline;
+        text-decoration-color: var(--border);
+        text-decoration-style: dotted;
+        text-decoration-thickness: 1pt;
+    }
+    ::marker {
+        color: var(--primary);
+    }
+
+    color: var(--foreground);
+    background-color: var(--background);
+
+    h1 {
+        font-family: var(--font-family-heading);
+        font-size: 2.5em;
+        font-weight: normal;
+
+        text-transform: uppercase;
+
+    }
+    h2 {
+        font-family: var(--font-family-heading);
+        font-size: 1.5em;
+        font-weight: normal;
+
+        text-align: center;
+        text-transform: uppercase;
+
+        border-bottom: 2pt dotted var(--border);
+    }
+    h3 {
+        font-family: var(--font-family-heading);
+        font-size: 1.2em;
+        font-weight: normal;
+
+        margin-block: 0.5em;
+    }
+    p, dl {
+        margin-block: 0.75em;
+    }
+    img {
+        max-width: 100%;
+        max-height: 50mm;
+    }
+    strong {
+        font-size: 1.2em;
+    }
+
+    header {
+        position: relative;
+    }
+    > header {
+        margin-block-start: 0;
+        margin-block-end: 2em;
+        font-family: var(--font-family-heading);
+
+        h1 {
+            margin-block: 0;
+            position: relative;
+
+        }
+        div {
+            position: absolute;
+            bottom: -4mm;
+            right: 27mm;
+        }
+    }
+    section {
+        break-inside: avoid-column;
+    }
+    aside {
+        padding-inline: 1em;
+
+        font-size: 0.75em;
+        
+        border: 2pt dotted var(--border);
+    }
+
+    #bio {
+        > p {
+            font-style: revert;
+        }
+    }
+
+    #skills {
+        h2 {
+            display: revert;
+            margin-block-end: 0;
+            border-bottom: revert;
+        }
+        ul {
+            margin-block-start: 0;
+            padding-inline-start: 0;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            border: 2pt dotted var(--border);
+            list-style-type: inherit;
+            list-style-position: inside;
+            padding: 0.25em 0.5em;
+            gap: 0.25em;
+
+        }
+    }
+
+    #bio,
+    #contact {
+        > h1, > h2, > h3, > h4, > h5, > h6 {
+            display: none;
+        }
+    }
+    #contact {
+        dt {
+            display: none;
+        }
+        dd {
+            display: list-item;
+        }
+        
+    }
+    #employment,
+    #education {
+
+        section > header {
+            margin-block: 0.67em;
+
+            display: block grid;
+            grid-template-columns: auto 1fr;
+            grid-template-rows: auto;
+            align-items: end;
+
+            > * {
+                margin-block: 0;
+            }
+
+            > :nth-child(2n) {
+                text-align: right;
+            }
+
+            > :nth-child(n+3) {
+                grid-column: span 2;
+            }
+
+            p {
+                font-weight: bold;
+            }
+        }
+
+        section, 
+        aside {
+            
+
+            > p, 
+            > dl {     
+                         
+                font-style: italic;
+
+                cite {
+                    font-style: normal;
+                }
+            }
+        }
+
+        
+    }
+
+    .harper {
+        position: absolute;
+        top: 2mm;
+        right: -6mm;
+            
+    }
+
+    .qna {
+        h1, h2, h3, h4, h5, h6 {
+            text-align: center;
+        }
+        dt {
+            margin-inline-end: 40px;
+
+            text-align: start;
+            font-style: normal;
+        }
+        dd {
+            margin-inline-start: 40px;
+
+            text-align: start;
+            font-style: italic;
+        }
+    }
+
+    .qr {
+        height: 20mm;
+        position: absolute;
+        bottom: 0.25in;
+        right: 0.5in;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+    <main>
+        <article>
+
+            <header>
+                <h1>Harper Fox</h1>
+                <div>(she/her)</div>
+                <img class="harper" src="img/fox harpera.png">
+            </header>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <dl>
+                    <dt>Portfolio</dt>
+                    <dd><a href="https://www.vulpineonline.com/">www.vulpineonline.com</a></dd>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:harper.iro@gmail.com">harper.iro@gmail.com</a></dd>
+                    <dt>Bluesky</dt>
+                    <dd><a href="https://bsky.app/profile/vulpineonline.com">@vulpineonline.com</a></dd>
+                </dl>
+            </section>
+
+            <section id="bio">
+                <h2>Biography</h2>
+                <p>
+                    hey. i'm Harper, a <br>
+                    <strong>game animator</strong>, <strong>artist</strong>,<br>
+                    and <strong>programmer</strong> from Naarm.
+                </p>
+                <p style="text-align: end">
+                    for the low cost of a living wage, i can make wonderful things for you.
+                </p>
+            </section>
+
+            <section id="skills">
+                <h2>Skills</h2>
+                <ul>
+                    <li>Blender</li>
+                    <li>Unity & C#</li>
+                    <li>Unreal Engine</li>
+                    <li>Godot</li>
+                    <li>Substance Painter</li>
+                    <li>Procreate</li>
+                    <li>Python</li>
+                    <li>HLSL</li>
+                </ul>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+            
+                <section>
+                    <header>
+                        <h3>Swinburne University</h3>
+                        <time>Dec.2022</time>
+                        <p>BSc Computer Science</p>
+                    </header>
+                    <p>Cybersecurity Major, Japanese Minor</p>
+                </section>
+            
+                <section>
+                    <header>
+                        <h3>RMIT University</h3>
+                        <time>Dec.2017</time>
+                        <p>BSc Computer Science</p>
+                    </header>
+                    <p>Cybersecurity Major (allegedly)</p>
+                </section>
+
+                <aside class="qna">
+                    <header>
+                        <h3>Q&A</h3>
+                    </header>
+                    <dl>
+                        <dt>Why did you go to <strong>both RMIT and Swinburne?</strong></dt>
+                        <dd>dropped out of RMIT due to lack of course customization options</dd>
+                        <dt>Why do you have a <strong>cybersecurity</strong> degree as an <strong>animator?</strong></dt>
+                        <dd>realised i hate computers in my last year of university but would've been embarassing to drop out a second time</dd>
+                    </dl>
+                    <p style="text-align: end">please direct any further questions to hell</p>
+                </aside>
+            
+            </section>
+            
+            <img class="qr" src="img/root-qr.png">
+
+
+            
+
+            <section id="employment">
+                <h2>Work Experience</h2>
+
+                <section>
+                    <header>
+                        <h3>creatureDOTlove</h3>
+                        <time>Mar.2026 - Present</time>
+                        <p>Technical Artist & Programmer</p>
+                    </header>
+                    <dl>
+                        <dt><cite>Dicot</cite></dt>
+                        <dd>Technical Art, Programming</dd>
+                    </dl>
+                    <p>
+                        
+                    </p>
+                </section>
+
+                <section>
+                    <header>
+                        <h3>Freelance</h3>
+                        <time>Jun.2025 - Present</time>
+                        <p>Animator, 3D Artist & Programmer</p>
+                    </header>
+                    <dl>
+                        <dt><cite>The Mystery Of School Island</cite></dt>
+                        <dd>Animation Lead</dd>
+                    </dl>
+                    <p>
+                        remote asynchronous contract work for clients around Australia and the world, 
+                        such as charities like the National Allergy Council and not-for-profit 
+                        fundraising consultancies.
+                    </p>
+                </section>
+
+                <section>
+                    <header>
+                        <h3>Robot Circus</h3>
+                        <time>Feb.2023 - Jun.2025</time>
+                        <p>Animator, 3D Artist & Programmer</p>
+                    </header>
+                    <dl>
+                    <dt><cite>Pollo 13: Space Race</cite></dt>
+                    <dd>Animation Lead, Programming</dd>
+                    <dt><cite>Witch Academy</cite></dt>
+                    <dd>Animation, Technical Art, Programming</dd>
+                    <dt><cite>Reptilian Rising</cite></dt>
+                    <dd>Programming</dd>
+                    <dt><cite>Zoo Haven</cite></dt>
+                    <dd>Animation, Programming</dd>
+                    <dt><cite>Maths Rockets</cite></dt>
+                    <dd>Programming</dd>
+                    </dl>
+                    <p>
+                        multiple projects for Google's Fitbit Ace LTE smartwatch,
+                        of which I was in charge of a variety of games' animations in Blender. 
+                        punchy key poses and responsive reactions were critical in ensuring players
+                        were given clear feedback on a small, usually-moving screen.
+                    </p>
+                    <p>
+                        mentored a colleague with Autodesk Maya experience
+                        in Blender's rigging & animation workflow.
+                    </p>
+                    <p>
+                        held presentations on introductory animation principles to colleagues.
+                    </p>
+                </section>
+
+                <section hidden style="font-size: smaller">
+                    <header>
+                        <h3>Harvey Norman</h3>
+                        <time>April 2018 - April 2020</time>
+                        <dl>
+                            <dd>Sales Assistant</dd>
+                            <dd>Ritual Sacrifice Coordinator</dd>
+                        </dl>
+                    </header>
+                </section>
+                
+                <section hidden>
+                    <header>
+                        <h3>Converse</h3>
+                        <time>December 2016 - April 2018</time>
+                        <dl>
+                            <dd>Sales Assistant</dd>
+                        </dl>
+                    </header>
+                </section>
+                
+                <section hidden>
+                    <header>
+                        <h3>The Rose Cottage</h3>
+                        <time>January 2014 - December 2016</time>
+                        <dl>
+                            <dd>Kitchenhand</dd>
+                        </dl>
+                    </header>
+                </section>
+
+                <section style="font-size: 0.75em">
+                    <header>
+                        <h3>usual teenager jobs</h3>
+                        <time>Jan.2014 - Apr.2020</time>
+                        <p>Sales Assistant, Kitchenhand, Ritual Sacrifice</p>
+                    </header>
+                </section>
+            </section>
+
+        </article>
+    </main>
+</body>

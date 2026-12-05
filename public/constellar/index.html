@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+
+<link rel="stylesheet" href="/layout.css" type="text/css">
+<link rel="stylesheet" href="/print.css" media="print" type="text/css">
+<link rel="stylesheet" href="/default.css" media="screen" type="text/css" title="Default">
+
+<link rel="alternate stylesheet" href="/layout.css" type="text/css" title="Layout Only">
+<link rel="alternate stylesheet" href="/print.css" type="text/css" title="Print Friendly">
+
+<link rel="icon" href="img/icon.png" type="image/png" sizes="50x51">
+<link rel="apple-touch-icon" href="img/icon.png" type="image/png" sizes="50x51">
+<!-- https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs -->
+
+<title>Constellar :: VULPINE ONLINE</title>
+<meta name="description" content="connect all the stars in the sky!">
+<meta name="author" content="Harper Fox"> <!-- this element is used for firefox reader author. -->
+<link rel="canonical" href="https://www.vulpineonline.com/constellar/">
+
+<meta name="application-name" content="VULPINE ONLINE">
+<meta name="theme-color" content="#ffa500">
+<meta name="generator" content="Jinja2">
+
+<meta property="og:title" content="Constellar">
+<meta property="og:description" content="connect all the stars in the sky!">
+<meta property="og:image" content="img/vuFCDR.png">
+<meta property="og:url" content="https://www.vulpineonline.com/constellar/">
+<meta property="og:site_name" content="VULPINE ONLINE">
+<meta property="og:type" content="article">
+
+<meta name="twitter:title" content="Constellar">
+<meta name="twitter:description" content="connect all the stars in the sky!">
+<meta name="twitter:image" content="img/vuFCDR.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@vulpineonline">
+<meta name="twitter:creator" content="@vulpineonline">
+<meta name="twitter:domain" content="vulpineonline.com">
+<meta name="twitter:url" content="https://www.vulpineonline.com/constellar/">
+
+<!-- Cloudflare Web Analytics -->
+<script defer src="beacon.min.js" data-cf-beacon="{'token': '40db039c866c4d49a7ca87ce6723db6e'}"></script>
+<!-- End Cloudflare Web Analytics -->
+
+</head>
+<body>
+    <header role="banner">
+        <a class="logo" href="/#">
+    <h1>
+        <svg class="logo"  viewBox="0 0 256 104">
+    <linearGradient id="logo-gradient" x2="0" y2="1">
+        <stop offset="0%" stop-color="oklch(from currentColor calc(l + 0.1) c h)" />
+        <stop offset="100%" stop-color="oklch(from currentColor calc(l - 0.1) c h)" />
+    </linearGradient>
+    <use href="/logo.svg#cunt"></use>
+</svg>
+
+    </h1>
+</a>
+<p>Harper Fox's portfolio</p>
+<nav>
+    <h2>Navigation</h2>
+    <ul>
+        <li>
+            <a href="/#animation">
+                <span>Anim</span>
+            </a>
+        </li>
+        <li>
+            <a href="/#artwork">
+                <span>Art</span>
+            </a>
+        </li>
+        <li>
+            <a href="/#programming">
+                <span>Dev</span>
+            </a>
+        </li>
+        <li>
+            <a href="/#info">
+                <span>Info</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
+    </header>
+
+    <main>
+        <article>
+
+            <header>
+                <figure>
+    <img src="img/vuFCDR.png"></img>
+</figure>
+
+                <h2>Constellar</h2>
+                <p>connect all the stars in the sky!</p>
+                <p><time>2026-11-08</time></p>
+
+                <dl class="tags">
+                    <dt>Tags</dt>
+                    <dd>role:fArt</dd>
+                    <dd>Blender</dd>
+                    <dd>Unity</dd>
+                    <dd>Web</dd>
+                </dl>
+            </header>
+
+
+
+<div class="big">
+
+</div>
+
+<a class="big" href="https://delcanprobably.itch.io/constellar" target="_blank" rel="noreferrer">
+    <img src="img/icon.png" class="favicon">
+    <span>Constellar</span>
+    <span>on itch.io</span>
+</a>
+
+
+
+            <footer>
+                <p>
+                    &nbsp;
+                </p>
+            </footer>
+        </article>
+    </main>
+
+    <footer>
+        <dl>
+    <dt>devicePixelRatio</dt>
+    <dd id="devicePixelRatio"></dd>
+    <script>
+let remove = null;
+const output = document.querySelector("#devicePixelRatio");
+
+const updatePixelRatio = () => {
+    remove?.();
+    const query = `(resolution: ${window.devicePixelRatio}dppx)`;
+    const media = matchMedia(query);
+    media.addEventListener("change", updatePixelRatio);
+    remove = () => {
+        media.removeEventListener("change", updatePixelRatio);
+    };
+
+    output.textContent = `${window.devicePixelRatio}`;
+};
+
+updatePixelRatio();
+    </script>
+</dl>
+<style>
+.label {
+    font-family: "National Park", sans-serif;
+    font-size: 16px;
+    text-align: left;
+
+    width: fit-content;
+
+    margin-inline-start: auto;
+    margin-inline-end: 1em;
+    padding: 0.5em;
+
+    display: block grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25em;
+
+    text-transform: uppercase;
+
+    color: #c2c2c2;
+    background-color: #171717;
+
+    border-style: outset;
+    border-width: 0.125em;
+    border-color: currentColor;
+    border-radius: 0.5em;
+
+    .logo {
+        font-size: 3em;
+        height: 1em;
+    }
+
+    .modelno-container {
+        font-size: 1.125em;
+        text-align: end;
+    }
+    .modelno {
+        font-weight: bold;
+    }
+
+    > :nth-child(1) {
+        font-size: 3em;
+    }
+
+    > :nth-child(3), :nth-child(6), :nth-child(7) {
+        grid-column: 1 / -1;
+    }
+
+    .mark-container {
+        display: block flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+    }
+    .icon {
+        display: inline flow-root;
+        object-fit: contain;
+
+        width: 2em;
+        height: 2em;
+    }
+
+    .origin-container {
+        text-align: end;
+    }
+
+    .serialno-container {
+        grid-column: 1 / -1;
+
+        margin-inline-start: 2.5em;
+    }
+    .serialno {
+        font-family: sans-serif;
+        font-weight: bold;
+    }
+
+    .barcode {
+        grid-column: 1 / -1;
+
+        width: 16em;
+        height: 2em;
+        padding: 0.3em;
+
+        border-radius: 2px;
+
+        color: black;
+        background-color: white;
+    }
+
+}
+</style>
+<div class="label">
+
+    <svg class="logo"  viewBox="0 0 256 104">
+    <linearGradient id="logo-gradient" x2="0" y2="1">
+        <stop offset="0%" stop-color="oklch(from currentColor calc(l + 0.1) c h)" />
+        <stop offset="100%" stop-color="oklch(from currentColor calc(l - 0.1) c h)" />
+    </linearGradient>
+    <use href="/logo.svg#cunt"></use>
+</svg>
+
+
+    <div class="modelno-container">
+        Model <span class="modelno">P300</span>
+    </div>
+
+    <div>
+        <span style="font-weight: bold">&copy;</span> 2026 Harper Fox<br>
+        Input: 3,000V&#9107;??A, 131W<br>
+        Output: 71W, &infin;W
+        <p style="display: none; font-size: 0.5em;">
+            1 kcal/day = 0.01157407407 cal/sec<br>
+            1 cal/sec = 4.184 J/sec<br>
+            <br>
+            input<br>
+            daily energy requirements for 26yo 81kg female = 2700kcal. (https://www.eatforhealth.gov.au/nutrition-calculators/daily-energy-requirements-calculator)<br>
+            2700 kcal/day<br>
+            112.5 kcal/hr<br>
+            0.03125 kcal/sec<br>
+            31.25 cal/sec<br>
+            130.75 J/sec<br>
+            131 W<br>
+            <br>
+            output<br>
+            harper's basal metabolic rate @ 2026/08/27 = 1464 kcal.<br>
+            1464 kcal/day<br>
+            61 kcal/hr<br>
+            0.01694 kcal/sec<br>
+            16.94 cal/sec<br>
+            70.88 J/sec<br>
+            71 W<br>
+        </p>
+    </div>
+
+    <div class="mark-container">
+        <img src="/img/ce-mark_210x150.png" class="icon inverted" alt="CE mark">
+        <img src="/img/RCM_0.png" class="icon inverted" alt="Regulatory Compliance Mark">
+        <img src="/img/WEEE_symbol.svg" class="icon inverted" alt="WEEE mark">
+    </div>
+
+    <div class="origin-container">
+        <span style="text-align: end;">
+            Made in<br>
+            Australia
+        </span>
+    </div>
+
+    <div class="serialno-container">
+        S/N <span class="serialno">P300T1796453678</span>
+    </div>
+
+    <img src="/img/barcode.png" class="barcode sticker">
+
+</div>
+
+    </footer>
+
+</body>
+</html>

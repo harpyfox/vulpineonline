@@ -7,57 +7,63 @@
     {% endblock %}
 </head>
 <body>
-
-    {{ macros.header() }}
-    {{ macros.nav() }}
+    {% block site_header %}
+    <header role="banner">
+        {{ macros.header() }}
+    </header>
+    {% endblock %}
 
     <main>
         <article>
 
             <header>
-            {{ macros.figure_img(image) }}
-            <h2>{{ title }}</h2>
-            <p>{{ description }}</p>
-            <p><time>{{ date }}</time></p>
-            
-            {% if tags %}
-            <dl class="tags">
-                <dt>Tags</dt>
-                {% for tag in tags %}
-                <dd>{{ tag }}</dd>
-                {% endfor %}
-            </dl>
-            {% endif %}
-            {% if roles %}
-            <dl class="tags">
-                <dt>Roles</dt>
-                {% for role in roles %}
-                <dd>{{ role }}</dd>
-                {% endfor %}
-            </dl>
-            {% endif %}
-            {% if client %}
-            <dl class="tags">
-                <dt>Client</dt>
-                <dd>{{ client }}</dd>
-            </dl>
-            {% endif %}
+                {{ macros.figure_img(image) }}
+                <h2>{{ title }}</h2>
+                <p>{{ description }}</p>
+                <p><time>{{ date }}</time></p>
+
+                {% if tags %}
+                <dl class="tags">
+                    <dt>Tags</dt>
+                    {% for tag in tags %}
+                    <dd>{{ tag }}</dd>
+                    {% endfor %}
+                </dl>
+                {% endif %}
+                {% if roles %}
+                <dl class="tags">
+                    <dt>Roles</dt>
+                    {% for role in roles %}
+                    <dd>{{ role }}</dd>
+                    {% endfor %}
+                </dl>
+                {% endif %}
+                {% if client %}
+                <dl class="tags">
+                    <dt>Client</dt>
+                    <dd>{{ client }}</dd>
+                </dl>
+                {% endif %}
             </header>
 
             {% block content required %}
             {% endblock %}
 
             <footer>
-            {% block footer %}
-            <p>
-                &nbsp;
-            </p>
-            {% endblock %}
+                {% block footer %}
+                <p>
+                    &nbsp;
+                </p>
+                {% endblock %}
             </footer>
         </article>
     </main>
 
-    {{ macros.footer() }}
+    {% block site_footer %}
+    <footer>
+        {{ macros.footer() }}
+    </footer>
+    {% endblock %}
 
 </body>
 </html>

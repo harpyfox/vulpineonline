@@ -1,7 +1,7 @@
 /* reset */
 /* https://www.joshwcomeau.com/css/custom-css-reset/ */
-*, 
-*::before, 
+*,
+*::before,
 *::after {
     box-sizing: border-box;
 }
@@ -10,12 +10,13 @@
 }
 body {
     -webkit-font-smoothing: antialiased;
+    /* -moz-osx-font-smoothing: auto; */
     font-optical-sizing: none;
 }
-img, 
-picture, 
-video, 
-canvas, 
+img,
+picture,
+video,
+canvas,
 svg {
     display: block flow;
     max-width: 100%;
@@ -26,18 +27,18 @@ svg {
 
     fill: currentColor;
 }
-input, 
-button, 
-textarea, 
+input,
+button,
+textarea,
 select {
     font: inherit;
 }
-p, 
-h1, 
-h2, 
-h3, 
-h4, 
-h5, 
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
 h6 {
     overflow-wrap: break-word;
 }
@@ -48,13 +49,11 @@ h6 {
 }
 
 html {
-    
+
 }
 
 article {
     position: relative;
-
-    padding-inline: 1em;
 }
 section#info {
     figure > img {
@@ -82,7 +81,7 @@ figcaption {
     margin-block: 0.25em 0;
 }
 blockquote {
-    
+
 }
 q::before, blockquote::before {
     content: "\"";
@@ -158,7 +157,6 @@ dl.tags {
 
     display: block grid;
     grid-template-rows: auto 1fr auto;
-    gap: 0;
 
     figure {
         margin-block: 0;
@@ -174,12 +172,12 @@ dl.tags {
     }
 }
 
-.logo {
-    height: 64px;
+svg.logo {
+    height: 2em;
 }
 
 div.big {
-    
+
     /* black magic */
     /* margin-right: -256px; */
     /* transform: translateX(-128px); */
@@ -264,6 +262,20 @@ div.big {
 
     color: white;
     background-color: red;
+}
+.badge-update::before {
+    display: block;
+
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    z-index: 1;
+
+    content: "UPDATED";
+    font-weight: bold;
+
+    color: white;
+    background-color: yellow;
 }
 .badge-sound::before {
     display: block;
