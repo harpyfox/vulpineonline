@@ -144,8 +144,10 @@ th, td {
 
 dl.tags {
     display: block flex;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 4px;
+
+    align-items: center;
 }
 .cards {
     display: block grid;

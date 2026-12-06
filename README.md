@@ -2,7 +2,7 @@ hjghghdfghdf
 
 ### DDEV DEPENDEDNECIES
 - uv
-- PYTHON 
+- PYTHON
 - jinja2
 
 ### DEV SERVER
@@ -12,10 +12,10 @@ uv run pywrangler dev
 
 ### RENDER PAGES!!!!
 ```
-uv run render.py
+uv run tools/render.py
 ```
-pages have METADATA in the form of a ~~JSON~~ raw Python block at the tippy top. 
-trailing commas come to mumma. it is parsed via ast.literal_eval.
+pages have METADATA in the form of a ~~JSON~~ raw Python block at the tippy top.
+it is parsed via ast.literal_eval.
 ```
 {
     "title": "my awesome web page",
@@ -30,7 +30,7 @@ like that
 
 "isn't this the same as Eleventy" yes but i dont want to use eleventy or npm or node or javascript
 
-### UPDATE TYPEs i dont know what this ctually does 
+### UPDATE TYPEs i dont know what this ctually does
 ```
 uv run pywrangler types
 ```

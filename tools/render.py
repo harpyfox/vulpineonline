@@ -1,5 +1,6 @@
 import sys
 import logging
+import tomllib
 from colour import ColourFormatter, ansi
 from frontmatter import AstFrontMatterHandler
 from jinja2 import Template, Environment, select_autoescape
@@ -161,7 +162,7 @@ GLOBALS: dict = {
         "author": "Harper Fox",
         "domain": "vulpineonline.com",
         "canonical": "https://www.vulpineonline.com",
-        "version": (3, 0, 0),
+        "version": None
     },
     "renderer": {
         "root_dir": "public/",
@@ -212,9 +213,15 @@ logger.addHandler(handler)
 
 if __name__ == "__main__":
 
+    # GLOBALS.renderer.timestamp
     now = datetime.now()
     timestamp = int(now.timestamp())
     GLOBALS["renderer"]["timestamp"] = timestamp
+
+    # GLOBALS.site.version
+    pyproject_file = open("pyproject.toml", "rb")
+    pyproject_dict = tomllib.load(pyproject_file)
+    GLOBALS["site"]["version"] = pyproject_dict["project"]["version"].split('.')
 
     logger.debug(
         f"""vulpineonline page renderer
