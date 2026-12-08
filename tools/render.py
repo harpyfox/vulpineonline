@@ -60,7 +60,8 @@ def load(env: Environment, name: str, compiled_globals) -> (Template, dict):
     if output_path.name == "index.html":
         href = href.parent
     href_str = str(href)
-    if href.name != "":
+
+    if href.suffix == "":
         href_str = href_str + "/" # add trailing slash to folder index files
     metadata["href"] = href_str
 

@@ -55,22 +55,36 @@
     --header-bright: oklch(from var(--header) calc(l + 0.05) c h);
     --header-dark:   oklch(from var(--header) calc(l - 0.05) c h);
 
-    --box-shadow-emboss:
+    --box-shadow-inout:
         inset 0px 0px 2px 1px #000,
         inset 0px 6px 4px -4px #fff,
         0px 0px 1px 0px #000,
         0px 2px 2px -2px #fff;
-    --box-shadow-deboss:
+
+    --box-shadow-in:
         inset 0px 0px 4px 2px #000,
         inset 0px 6px 4px -4px #000,
         0px 0px 1px 0px #000,
         0px 2px 2px -2px #fff;
-    --text-shadow-deboss:
-        0px 0.5px 0.1px #fff8,
-        0px -0.5px 0.5px #0008;
-    --filter-deboss:
-        drop-shadow(0px 1px 0.5px #fff8)
-        drop-shadow(0px -1px 0.5px #0008);
+    --box-shadow-in-l:
+        inset 0px 0px 4px 0px #00000080,
+        0px 1px 1px 0px #ffffff80;
+
+    --box-shadow-out:
+        inset 0px 0px 2px 1px #000,
+        inset 0px 4px 4px 0px #fff8,
+        0px 0px 1px 0px #000;
+    --box-shadow-out-l:
+        inset 0px 0px 1px 0px #000,
+        inset 0px 2px 4px -2px #fff,
+        0px 0px 1px 0px #0008;
+
+    --text-shadow-in:
+        0px 0.5px 0.1px #ffffff80,
+        0px -0.5px 0.5px #00000080;
+    --filter-in:
+        drop-shadow(0px 1px 0.5px #ffffff80)
+        drop-shadow(0px -1px 0.5px #00000080);
 
     --header-height: 4.125rem;
     --header-padding-block: 0.5rem;
@@ -113,11 +127,18 @@ body > header {
     border-bottom: 1px oklch(from var(--header) calc(l - 0.1) c h) solid;
     box-shadow: 0px 0px 8px 0px black;
 
-    a, h1, svg.logo {
-        height:100%;
+    a {
+        height: 100%;
+
+        flex: 1 0 auto;
+    }
+    h1 {
+        height: inherit;
     }
     svg.logo {
-        filter: var(--filter-deboss);
+        height: inherit;
+
+        filter: var(--filter-in);
         fill: url("#logo-gradient");
     }
     p {
@@ -129,13 +150,11 @@ body > header > nav {
     height: 100%;
     margin-left: auto;
 
-
-
     h2 {
         display: none;
     }
     ul {
-        height: 100%;
+        height: inherit;
 
         padding-inline: 0;
 
@@ -147,7 +166,7 @@ body > header > nav {
         list-style-type: none;
 
         li {
-            height: 100%;
+            height: inherit;
         }
         li:first-child {
             a {
@@ -181,8 +200,8 @@ body > header > nav {
                 oklch(from currentColor calc(l + 0.1) c h),
                 oklch(from currentColor calc(l - 0.1) calc(c + 0.1) h)
             );
-            box-shadow: var(--box-shadow-emboss);
-            text-shadow: var(--text-shadow-deboss);
+            box-shadow: var(--box-shadow-inout);
+            text-shadow: var(--text-shadow-out);
 
             span {
                 color: var(--header);
@@ -202,7 +221,7 @@ body > header > nav {
                 oklch(from currentColor calc(l - 0.1) c h),
                 oklch(from currentColor calc(l + 0.1) c h)
             );
-            box-shadow: var(--box-shadow-deboss);
+            box-shadow: var(--box-shadow-in);
 
         }
     }
@@ -530,32 +549,124 @@ a.big {
     }
 }
 
-@media (max-width: 640px) {
-    h1 > .logo {
-        height: 48px;
+.label {
+    font-family: "National Park", sans-serif;
+    font-size: 2vw;
+
+    width: fit-content;
+    padding-inline: 0.25em;
+
+    margin-inline: auto;
+
+    .branding-container {
+        display: block flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5em;
     }
+
+    .logo {
+        font-size: 2lh;
+    }
+
+    .regulations-container {
+        max-width: 50ch;
+
+        display: block flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .mark-container {
+        display: block flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 1em;
+
+        text-transform: uppercase;
+    }
+
+    .icon {
+        box-sizing: content-box;
+
+        width: 3em;
+        height: 3em;
+
+        display: inline flow-root;
+        object-fit: contain;
+    }
+
+    /* this is absolutely sized instead of relatively sized */
+    .serial-container {
+        grid-column: 1 / -1;
+
+        width: fit-content;
+        margin-inline: auto;
+
+        padding: 4px;
+        line-height: 1;
+
+        text-align: center;
+        align-content: center;
+
+        background: #00000000;
+
+        border-radius: 8px;
+        box-shadow: inset 0px 0px 4px 0px #00000080,
+        0px 1px 1px 0px #ffffff80;
+    }
+
+    .serial-label {
+        display: none;
+    }
+
+    .serial-sticker-container {
+        font-size: 8px;
+        padding: 2px 4px;
+
+        background: #ffffff;
+        color: #000000;
+        border-radius: 4px;
+    }
+
+    .serial-sticker-image {
+        width: 192px;
+        height: 8px;
+
+        background-image: repeating-linear-gradient(90deg,
+                black,
+                black 1px,
+                transparent 1px,
+                transparent 2px,
+                black 2px,
+                black 4px,
+                transparent 4px,
+                transparent 5px);
+    }
+
+    .serial-sticker-label {
+        font-family: monospace;
+    }
+
+}
+
+@media (max-width: 640px) {
     body > header p {
         display: none;
     }
-    body > nav ul {
-        height: 100%;
+    body > header > nav {
         width: 100%;
-
-        padding-inline: 0.25em;
-        padding-block: 0.25em;
-
-        display: flex;
-        gap: 4px;
-
-        > * {
-            flex: 1 1 auto;
+        ul {
+            > * {
+                flex: 1 1 auto;
+            }
         }
-
-        li {
-            height: 100%;
-            min-width: revert;
-        }
-
     }
 
     article {

@@ -1,0 +1,36 @@
+{
+    "title": "inventory",
+    "description": "archived material for appliances and gadgets that i own",
+    "date": "2026-12-08",
+    "tags": [ "role:Programming, but hidden" ]
+}
+{% extends "post.html.j2" %}
+
+{% block head %}
+    {{ macros.head(stylesheet="style.css") }}
+{% endblock %}
+
+{% block content %}
+{{ super() }}
+
+
+
+    <section>
+        <div class="cards">
+            {% set tags = [ "category:Inventory" ] %}
+            {% for metadata in index|selectattr("date")|sort(reverse=True, attribute="date") if metadata.tags | intersect(tags) %}
+            {{ macros.card(
+                metadata.href,
+                metadata.title,
+                metadata.description,
+                metadata.href|pathjoin(metadata.image),
+                metadata.date,
+            ) }}
+            {% endfor %}
+        </div>
+    </section>
+
+{% endblock %}
+
+
+

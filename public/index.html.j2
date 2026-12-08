@@ -6,27 +6,7 @@
 
 {% import "macros.html.j2" as macros with context %}
 
-{% macro card(href, title, summary, img, date, class="") %}
-<article class="card {{ class }}">
-    <header>
-        {{ macros.figure_img(img) }}
-        <h3>
-            <a href="{{ href }}">
-                {{ title }}
-                <div aria-hidden="true"></div>
-            </a>
-        </h3>
-    </header>
-    <p>{{ summary }}</p>
-    {% if date %}
-    <footer>
-        <p><time>{{ date }}</time></p>
-    </footer>
-    {% endif %}
-</article>
 
-
-{% endmacro %}
 
 
 <!DOCTYPE html>
@@ -190,7 +170,7 @@
 
         {% macro cards(tags) %}
         {% for metadata in index|selectattr("date")|sort(reverse=True, attribute="date") if metadata.tags | intersect(tags) %}
-            {{ card(
+            {{ macros.card(
                 metadata.href,
                 metadata.title,
                 metadata.description,
