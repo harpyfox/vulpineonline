@@ -23,11 +23,18 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: "Libre Barcode 128 Text";
+    src: url("/fonts/LibreBarcode/LibreBarcode128Text-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
 :root {
     color-scheme: dark;
 
     --font-family-text: "National Park", "Tahoma", sans-serif;
-    --font-family-heading: "Futura", sans-serif;
+    --font-family-heading: "Futura", "National Park", sans-serif;
     --font-family-code: "Courier New", monospace;
 
     --background: #111111;
@@ -118,9 +125,7 @@ body > header {
     display: block flex;
     flex-flow: row nowrap;
     align-items: center;
-    gap: 1em;
-
-
+    gap: var(--header-padding-inline);
 
     background-color: var(--header);
     background-image: linear-gradient(
@@ -164,7 +169,7 @@ body > header > nav {
         display: block flex;
         flex-direction: row;
         align-items: stretch;
-        gap: 0.25em;
+        gap: 0.1em;
 
         list-style-type: none;
 
@@ -333,8 +338,9 @@ aside {
 figcaption {
     color: var(--foreground-secondary);
 }
-
-
+summary {
+    cursor: pointer;
+}
 
 h1,h2,h3,h4,h5,h6 {
     font-family: var(--font-family-heading);
@@ -474,18 +480,6 @@ dl.tags {
     }
 
 }
-#harper {
-    perspective: 1000px;
-
-    * {
-        transition: transform 0.5s;
-    }
-}
-#harper:hover {
-    * {
-        /* transform: rotate3d(0, 1, 0, 360deg); */
-    }
-}
 .card::after {
     content: "";
     display: block;
@@ -530,27 +524,17 @@ dl.tags {
 .external::before,
 a[href^="http://"]::before,
 a[href^="https://"]::before {
-    /* background: url(/img/ie-search.png) center right no-repeat;
-    padding-right: 1em;
-    background-size: 1em; */
-
+    content: "";
     width: 32px;
     height: 32px;
 
     position: absolute;
     inset: -22px -33px auto auto;
 
-    content: "";
-
     background: center / cover no-repeat scroll url("/img/shortcut32.png");
-
     image-rendering: pixelated;
 
     pointer-events: none;
-
-    &.big {
-
-    }
 }
 .external.big::before,
 a.big[href^="http://"]::before,
@@ -588,13 +572,18 @@ a.big {
 }
 
 .label {
-    font-family: "National Park", sans-serif;
+    font-family: system-ui;
     font-size: min(1em, 2vw);
 
     width: fit-content;
     padding-inline: 0.25em;
 
     margin-inline: auto;
+
+    .branding-container, .mark-container {
+
+        filter: drop-shadow(0 -0.75px 0.25px #fffb) drop-shadow(0 0.75px 0.25px #000b);
+    }
 
     .branding-container {
         display: block flex;
@@ -638,6 +627,8 @@ a.big {
 
         display: inline flow-root;
         object-fit: contain;
+
+        filter: invert(100%) brightness(56%);
     }
 
     /* this is absolutely sized instead of relatively sized */
@@ -694,12 +685,16 @@ a.big {
     }
 
     .serial-sticker-label {
-        font-family: monospace;
+        font-family: "Courier New", monospace;
+        font-weight: bold;
     }
 
 }
 
 @media (max-width: 640px) {
+    :root {
+        --header-padding-inline: 0.5rem;
+    }
     body > header p {
         display: none;
     }
@@ -708,6 +703,10 @@ a.big {
         ul {
             > * {
                 flex: 1 1 auto;
+            }
+
+            :any-link {
+                padding-inline: revert;
             }
         }
     }
