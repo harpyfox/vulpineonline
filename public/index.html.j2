@@ -117,7 +117,7 @@
         {{ macros.header() }}
     </header>
 
-    <main>
+    <main class="index">
         {# <section id="reel" class="carousel">
             <h2>Reel</h2>
 
@@ -194,7 +194,7 @@
             <div class="cards">
                 {{ cards([ "role:Art", "role:3D Art" ]) }}
 
-                <div class="win95" style="display: flex; flex-flow: column; align-items: center;">
+                <div class="win95" style="display: flex; flex-flow: column; align-items: center; padding-bottom: 3ch">
                     <div class="titlebar">
                         <img src="img/file16.png">
                         <span>Iexplore</span>
@@ -205,7 +205,7 @@
                     <p style="text-align: center;"><strong>1,000,000th</strong> visitor!</p>
                     <img width="32" height="32" src="img/ladybug32.png">
                     <p style="text-align: center; margin-top: auto;">There is no reward.</p>
-                    <button style="width: 128px; margin: 16px;"><span>OK</span></button>
+                    <button style="width: 128px;"><span>OK</span></button>
                 </div>
 
                 {# <article class="card">
@@ -295,7 +295,9 @@
         <section class="info" aria-labelledby="info">
             <h2 id="info">Info</h2>
             {# {{ macros.figure_img("/misc/img/harper.webp", "Harper Fox")}} #}
-            {{ macros.figure_img("/img/20260830_174424.jpg")}}
+            <figure id="harper">
+                <img src="/img/20260830_174424.jpg">
+            </figure>
 
 
             <section aria-labelledby="about">

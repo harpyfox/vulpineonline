@@ -263,7 +263,7 @@
 
         <div class="regulations-container">
             <span>VULPINE ONLINE v3</span>
-            <span>Model No. <span>P304</span></span>
+            <span>Model No. <span>P310</span></span>
             <span><span style="font-weight: bold">&copy;</span> 2026 Harper Fox</span>
             <span>Patents issued and pending</span>
             <span>just kidding</span>
@@ -282,52 +282,54 @@
         <span>Made in Australia</span>
     </div>
 
-    <div class="serial-container">
+    <details class="serial-container">
         <span class="serial-label">S/N</span>
-        <div class="serial-sticker-container">
+        <summary class="serial-sticker-container">
             <div class="serial-sticker-image"></div>
-            <span class="serial-sticker-label">P304T1796781683</span>
-        </div>
-    </div>
+            <span class="serial-sticker-label">P310T1796806876</span>
+        </summary>
+        <output>
+            <dl>
+                <dt>window.devicePixelRatio</dt>
+                <dd class="devicePixelRatio"></dd>
+                <dt>window.innerWidth</dt>
+                <dd class="innerWidth"></dd>
+                <dt>window.innerHeight</dt>
+                <dd class="innerHeight"></dd>
+                <script>
+                const devicePixelRatio = document.querySelector(".devicePixelRatio");
+                const innerWidth = document.querySelector(".innerWidth");
+                const innerHeight = document.querySelector(".innerHeight");
+
+                let remove = null;
+                const onResolutionChanged = () => {
+                    remove?.();
+                    const query = `(resolution: ${window.devicePixelRatio}dppx)`;
+                    const media = matchMedia(query);
+                    media.addEventListener("change", onResolutionChanged);
+                    remove = () => {
+                        media.removeEventListener("change", onResolutionChanged);
+                    };
+
+                    devicePixelRatio.textContent = `${window.devicePixelRatio}`;
+                };
+
+                function onResize() {
+                    innerWidth.textContent = `${window.innerWidth} (${window.innerWidth * window.devicePixelRatio})`;
+                    innerHeight.textContent = `${window.innerHeight} (${window.innerHeight * window.devicePixelRatio})`;
+                }
+                window.addEventListener("resize", onResize);
+
+                onResize();
+                onResolutionChanged();
+                </script>
+            </dl>
+        </output>
+    </details>
 
 </div>
 
-<dl style="display: none">
-    <dt>window.devicePixelRatio</dt>
-    <dd class="devicePixelRatio"></dd>
-    <dt>window.innerWidth</dt>
-    <dd class="innerWidth"></dd>
-    <dt>window.innerHeight</dt>
-    <dd class="innerHeight"></dd>
-    <script>
-        const devicePixelRatio = document.querySelector(".devicePixelRatio");
-        const innerWidth = document.querySelector(".innerWidth");
-        const innerHeight = document.querySelector(".innerHeight");
 
-        let remove = null;
-        const onResolutionChanged = () => {
-            remove?.();
-            const query = `(resolution: ${window.devicePixelRatio}dppx)`;
-            const media = matchMedia(query);
-            media.addEventListener("change", onResolutionChanged);
-            remove = () => {
-                media.removeEventListener("change", onResolutionChanged);
-            };
-
-            devicePixelRatio.textContent = `${window.devicePixelRatio}`;
-        };
-
-        function onResize() {
-            innerWidth.textContent = `${window.innerWidth} (${window.innerWidth * window.devicePixelRatio})`;
-            innerHeight.textContent = `${window.innerHeight} (${window.innerHeight * window.devicePixelRatio})`;
-        }
-        window.addEventListener("resize", onResize);
-
-        onResize();
-        onResolutionChanged();
-    </script>
-
-</dl>
 
     </footer>
 

@@ -30,30 +30,31 @@
     --font-family-heading: "Futura", sans-serif;
     --font-family-code: "Courier New", monospace;
 
-    --background: #111;
-    --foreground: #eee;
+    --background: #111111;
+    --foreground: #eeeeee;
     --foreground-secondary: oklch(from var(--foreground) calc(l - 0.3) c h);
 
-    --panel: #333;
+    --panel: #333333;
     --panel-bright: oklch(from var(--panel) calc(l + 0.1) c h);
+    --panel-dark: oklch(from var(--panel) calc(l - 0.1) c h);
 
-
-    --primary:  #fa0;
+    --primary:  #ffaa00;
     --primary-bright: oklch(from var(--primary) calc(l + 0.1) c h);
     --primary-dark:   oklch(from var(--primary) calc(l - 0.1) calc(c + 0.1) h);
-    /* --color-interactive-secondary: oklch(from var(--primary) calc(l - 0.3) c h); */
 
     --secondary: #f97495;
-    /* --color-sub-secondary: oklch(from var(--secondary) calc(l - 0.1) c h); */
 
-    --accent: #f6c;
-    /* --color-active-secondary: oklch(from var(--accent) calc(l - 0.3) c h); */
+    --accent: #ff66cc;
 
     --border: #444;
 
     --header: oklch(from var(--panel) calc(l - 0.05) c h);
     --header-bright: oklch(from var(--header) calc(l + 0.05) c h);
     --header-dark:   oklch(from var(--header) calc(l - 0.05) c h);
+
+    --box-shadow-top:
+        inset 0px 0px 2px 1px #000000,
+        0px 0px 8px 0px #000000;
 
     --box-shadow-inout:
         inset 0px 0px 2px 1px #000,
@@ -96,17 +97,19 @@ html {
     font-family: var(--font-family-text);
 
     color: var(--foreground);
-    background-color: var(--panel);
+    background-color: var(--background);
 }
 
 body {
-
+    position: relative;
+    z-index: 0;
 }
 body > header {
-    position: sticky;
+    position: fixed;
     top: 0px;
-    z-index: 50;
+    z-index: 1000;
 
+    width: 100%;
     height: var(--header-height);
 
     padding-block: var(--header-padding-block);
@@ -124,13 +127,13 @@ body > header {
             var(--header-bright),
             var(--header),
             var(--header-dark));
-    border-bottom: 1px oklch(from var(--header) calc(l - 0.1) c h) solid;
-    box-shadow: 0px 0px 8px 0px black;
+    border-bottom: 1px var(--header-dark) solid;
+    box-shadow: var(--box-shadow-top);
 
     a {
+        flex: 0 0 auto;
         height: 100%;
 
-        flex: 1 0 auto;
     }
     h1 {
         height: inherit;
@@ -168,17 +171,13 @@ body > header > nav {
         li {
             height: inherit;
         }
-        li:first-child {
-            a {
-                border-top-left-radius: 8px;
-                border-bottom-left-radius: 8px;
-            }
+        li:first-child :any-link {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
         }
-        li:last-child {
-            a {
-                border-top-right-radius: 8px;
-                border-bottom-right-radius: 8px;
-            }
+        li:last-child :any-link {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
         }
 
         :any-link {
@@ -187,7 +186,7 @@ body > header > nav {
             align-content: center;
 
             line-height: 1.5;
-            height: 100%;
+            height: inherit;
             /* min-width: 8ch; */
             padding-inline: 1ch;
 
@@ -201,7 +200,7 @@ body > header > nav {
                 oklch(from currentColor calc(l - 0.1) calc(c + 0.1) h)
             );
             box-shadow: var(--box-shadow-inout);
-            text-shadow: var(--text-shadow-out);
+            text-shadow: var(--text-shadow-in);
 
             span {
                 color: var(--header);
@@ -222,28 +221,22 @@ body > header > nav {
                 oklch(from currentColor calc(l + 0.1) c h)
             );
             box-shadow: var(--box-shadow-in);
-
         }
     }
+}
+body > header + * {
+    padding-top: var(--header-height);
 }
 body > main {
-    grid-column: 1 / 3;
 
-    > section {
-        padding: 0.5em;
-        margin: 0.5em;
-        background: var(--background);
-
-        border: 1px var(--panel-bright) solid;
-        border-radius: 8px;
-        box-shadow: inset 0px 0px 4px 2px black;
-
-        h2 {
-            margin-block-start: 0;
-        }
-    }
+    position: relative;
+    z-index: 500;
 }
+
 body > footer {
+    position: sticky;
+    bottom: 0px;
+    z-index: 100;
     padding-block: 1em;
     font-size: small;
 
@@ -257,11 +250,8 @@ article {
     margin: 0 auto;
     padding-inline: 1em;
 
-    border: 1px var(--panel-bright) solid;
+    border: 1px var(--panel-dark) solid;
     background-color: var(--panel);
-}
-section {
-
 }
 section.info {
     display: grid;
@@ -348,11 +338,6 @@ figcaption {
 
 h1,h2,h3,h4,h5,h6 {
     font-family: var(--font-family-heading);
-
-    /* color: var(--primary); */
-}
-h1 {
-
 }
 h2 {
     margin-block-start: 0.75em;
@@ -393,22 +378,17 @@ a {
     text-decoration-thickness: 2px;
     color: var(--primary);
 }
-
 :any-link:hover {
     color: var(--primary-bright);
     text-decoration-line: revert;
 }
-
 :any-link:active {
     color: var(--primary-dark);
 }
-
 ::selection {
     background-color: var(--accent);
     color: var(--foreground);
 }
-
-
 code, pre {
     color: var(--foreground);
     background-color: var(--background);
@@ -444,12 +424,41 @@ dl.tags {
     }
 }
 
+.index {
+    padding-inline: 0.5em;
+    padding-block-start: calc(var(--header-height) + 0.5em);
+    padding-block-end: 0.5em;
+
+    background: var(--panel);
+
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+
+    box-shadow: var(--box-shadow-top);
+
+    > section {
+        margin-block-end: 0.5em;
+        padding: 0.5em;
+
+        background: var(--panel-dark);
+
+        border-radius: 8px;
+        box-shadow:
+            0px 0px 0px 1px var(--panel-bright),
+            var(--box-shadow-in);
+
+        h2 {
+            margin-block-start: 0;
+        }
+    }
+}
 
 .card {
     position: relative;
 
-    border-radius: 4px;
+    overflow: clip;
 
+    border-radius: 4px;
 
     figure > * {
         width: 100%;
@@ -465,10 +474,35 @@ dl.tags {
     }
 
 }
+#harper {
+    perspective: 1000px;
+
+    * {
+        transition: transform 0.5s;
+    }
+}
+#harper:hover {
+    * {
+        /* transform: rotate3d(0, 1, 0, 360deg); */
+    }
+}
+.card::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+    box-shadow: var(--box-shadow-out-l);
+}
 
 .badge-new::before,
 .badge-update::before {
     padding: 0 4px;
+
+    pointer-events: none;
 
     background-color: var(--secondary);
     text-shadow: var(--text-shadow-deboss);
@@ -478,8 +512,12 @@ dl.tags {
 
 .badge-new,
 .badge-update {
-    outline: 2px var(--secondary) dashed;
-    outline-offset: -1px;
+    position: relative;
+    z-index: 100;
+
+    --primary: var(--secondary);
+    border-color: var(--primary);
+    box-shadow: 0px 0px 32px -8px var(--primary);
 }
 
 .disabled {
@@ -627,12 +665,17 @@ a.big {
     }
 
     .serial-sticker-container {
+        display: block;
+
         font-size: 8px;
         padding: 2px 4px;
 
-        background: #ffffff;
-        color: #000000;
+        background: #dddddd;
+        color: #222222;
         border-radius: 4px;
+        box-shadow:
+            inset 0px 0px 1px 1px #fff,
+            0px 1px 2px 0px #000000;
     }
 
     .serial-sticker-image {
@@ -661,7 +704,7 @@ a.big {
         display: none;
     }
     body > header > nav {
-        width: 100%;
+        flex: 1 1 auto;
         ul {
             > * {
                 flex: 1 1 auto;
@@ -681,5 +724,111 @@ a.big {
     section.experience,
     section.colophon {
         display: revert;
+    }
+}
+
+@media (max-height: 320px) {
+    body > header {
+        position: absolute;
+    }
+}
+
+@media (max-width: 320px) {
+    body>header>nav {
+        display: none;
+    }
+    body>header::after {
+        content: "bet you never seen a website hold up at this width before. freak";
+        display: block;
+        font-size: 0.5em;
+        color: var(--foreground-secondary);
+    }
+    h2 {
+        font-size: 1.25em;
+    }
+    .index {
+        padding-inline: 0.25em;
+        > section {
+            padding: 0.25em;
+        }
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+
+        gap: 0.25em;
+    }
+    .card {
+        display: block;
+
+        font-size: 1em;
+        line-height: 1;
+
+        height: 3lh;
+        min-width: 100%;
+
+        border: revert;
+
+        figure {
+            float: left;
+            margin: 0 0.25em 0 0;
+
+            > * {
+                height: 3lh;
+
+                aspect-ratio: 1 / 1;
+                object-fit: cover;
+            }
+        }
+        h3, p {
+            margin-inline: 0;
+        }
+        h3 {
+            margin-block: 0;
+
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+            font-size: 1em;
+            font-family: revert;
+            font-weight: revert;
+
+            border-bottom: revert;
+        }
+        p {
+            overflow: hidden;
+            line-clamp: 2;
+            /* lol */
+            -webkit-line-clamp: 2;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+        }
+        time {
+            display: none;
+        }
+    }
+    .card::after {
+        content: revert;
+    }
+    section.info {
+        & figure > img {
+            max-width: 100%;
+        }
+    }
+    .badge-new,
+    .badge-update {
+        box-shadow: 0px 0px 2px 1px var(--primary);
+    }
+    .badge-new::before, .badge-update::before {
+        font-size: 0.75em;
+    }
+    .win95 {
+        > img {
+            margin-top: 1ch;
+        }
+        p {
+            display: none;
+        }
     }
 }
