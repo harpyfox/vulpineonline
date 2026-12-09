@@ -551,7 +551,7 @@ a.big {
 
 .label {
     font-family: "National Park", sans-serif;
-    font-size: 2vw;
+    font-size: min(1em, 2vw);
 
     width: fit-content;
     padding-inline: 0.25em;
