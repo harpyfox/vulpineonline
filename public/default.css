@@ -33,13 +33,23 @@
 :root {
     color-scheme: dark;
 
+    /*
+    -l : light
+    -m : medium
+    -h : heavy
+    */
+
     --font-family-text: "National Park", "Tahoma", sans-serif;
     --font-family-heading: "Futura", "National Park", sans-serif;
     --font-family-code: "Courier New", monospace;
 
+    --space-l: 0.25rem;
+    --space-m: 0.5rem;
+    --space-h: 1rem;
+
     --background: #111111;
     --foreground: #eeeeee;
-    --foreground-secondary: oklch(from var(--foreground) calc(l - 0.3) c h);
+    --foreground-dark: oklch(from var(--foreground) calc(l - 0.3) c h);
 
     --panel: #333333;
     --panel-bright: oklch(from var(--panel) calc(l + 0.1) c h);
@@ -48,51 +58,56 @@
     --primary:  #ffaa00;
     --primary-bright: oklch(from var(--primary) calc(l + 0.1) c h);
     --primary-dark:   oklch(from var(--primary) calc(l - 0.1) calc(c + 0.1) h);
-
     --secondary: #f97495;
-
     --accent: #ff66cc;
-
     --border: #444;
 
     --header: oklch(from var(--panel) calc(l - 0.05) c h);
     --header-bright: oklch(from var(--header) calc(l + 0.05) c h);
     --header-dark:   oklch(from var(--header) calc(l - 0.05) c h);
 
+    --highlight: #ffffff;
+    --highlight-l: rgba(from var(--highlight) r g b / calc(alpha * 0.5));
+    --shadow: #000000;
+    --shadow-l: rgba(from var(--shadow) r g b / calc(alpha * 0.5));
+
     --box-shadow-top:
-        inset 0px 0px 2px 1px #000000,
-        0px 0px 8px 0px #000000;
+        inset 0px 0px 2px 1px var(--shadow),
+        0px 4px 8px 0px var(--shadow-l);
 
     --box-shadow-inout:
-        inset 0px 0px 2px 1px #000,
-        inset 0px 6px 4px -4px #fff,
-        0px 0px 1px 0px #000,
-        0px 2px 2px -2px #fff;
+        inset 0px 0px 2px 1px var(--shadow),
+        inset 0px 6px 4px -4px var(--highlight),
+        0px 0px 1px 0px var(--shadow),
+        0px 2px 2px -2px var(--highlight);
 
     --box-shadow-in:
-        inset 0px 0px 4px 2px #000,
-        inset 0px 6px 4px -4px #000,
-        0px 0px 1px 0px #000,
-        0px 2px 2px -2px #fff;
+        inset 0px 0px 4px 2px var(--shadow),
+        inset 0px 6px 4px -4px var(--shadow),
+        0px 0px 1px 0px var(--shadow),
+        0px 2px 2px -2px var(--highlight);
     --box-shadow-in-l:
-        inset 0px 0px 4px 0px #00000080,
-        0px 1px 1px 0px #ffffff80;
+        inset 0px 0px 4px 0px var(--shadow-l),
+        0px 1px 1px 0px var(--highlight-l);
 
     --box-shadow-out:
-        inset 0px 0px 2px 1px #000,
-        inset 0px 4px 4px 0px #fff8,
-        0px 0px 1px 0px #000;
+        inset 0px 0px 2px 1px var(--shadow),
+        inset 0px 4px 4px 0px var(--highlight-l),
+        0px 0px 1px 0px var(--shadow);
     --box-shadow-out-l:
-        inset 0px 0px 1px 0px #000,
-        inset 0px 2px 4px -2px #fff,
-        0px 0px 1px 0px #0008;
+        inset 0px 0px 1px 0px var(--shadow),
+        inset 0px 2px 4px -2px var(--highlight),
+        0px 0px 1px 0px var(--shadow-l);
 
     --text-shadow-in:
-        0px 0.5px 0.1px #ffffff80,
-        0px -0.5px 0.5px #00000080;
+        0px 0.5px 0.1px var(var(--highlight-l)),
+        0px -0.5px 0.5px var(--shadow-l);
     --filter-in:
-        drop-shadow(0px 1px 0.5px #ffffff80)
-        drop-shadow(0px -1px 0.5px #00000080);
+        drop-shadow(0px 1px 0.5px var(--highlight-l))
+        drop-shadow(0px -1px 0.5px var(--shadow-l));
+    --filter-out:
+        drop-shadow(0 -0.25px 0px rgba(from var(--highlight) r g b / calc(alpha * 0.75)))
+        drop-shadow(0 0.25px 0px rgba(from var(--shadow) r g b / calc(alpha * 0.75)));
 
     --header-height: 4.125rem;
     --header-padding-block: 0.5rem;
@@ -138,7 +153,6 @@ body > header {
     a {
         flex: 0 0 auto;
         height: 100%;
-
     }
     h1 {
         height: inherit;
@@ -245,7 +259,7 @@ body > footer {
     padding-block: 1em;
     font-size: small;
 
-    color: var(--foreground-secondary);
+    color: var(--foreground-dark);
 }
 
 article {
@@ -253,10 +267,12 @@ article {
     max-width: 80ch;
 
     margin: 0 auto;
-    padding-inline: 1em;
+    padding-inline: var(--space-h);
 
     border: 1px var(--panel-dark) solid;
+    border-radius: 10px;
     background-color: var(--panel);
+    box-shadow: var(--box-shadow-top);
 }
 section.info {
     display: grid;
@@ -271,20 +287,17 @@ section.info {
         max-width: 256px;
     }
 
-    > :nth-child(1) {
-        grid-column: 1 / 5;
+    > h2 {
+        grid-column: 1 / -1;
     }
-    > *:nth-child(2) {
+    > figure {
         grid-row: 2 / 4;
         grid-column: 2 / 3;
     }
     > *:nth-child(3) {
         grid-column: 3 / 4;
     }
-    > *:nth-child(4) {
-        grid-column: 2 / 4;
-    }
-    > *:nth-child(n+5) {
+    > *:nth-child(n+4) {
         grid-column: 2 / 4;
     }
 }
@@ -330,13 +343,10 @@ aside {
     }
 
     background-color: var(--background);
-    border: 1px var(--border) solid;
-
-    box-shadow: 2px 2px 0px var(--border);
 }
 
 figcaption {
-    color: var(--foreground-secondary);
+    color: var(--foreground-dark);
 }
 summary {
     cursor: pointer;
@@ -349,7 +359,7 @@ h2 {
     margin-block-start: 0.75em;
     margin-block-end: 0.5em;
 
-    border-bottom: 1px var(--border) solid;
+    border-bottom: 1px var(--foreground-dark) solid;
     text-transform: uppercase;
     font-weight: normal;
 }
@@ -359,7 +369,7 @@ h2:target {
 h3 {
     margin-block: 0.5em;
 
-    border-bottom: 1px var(--border) dotted;
+    border-bottom: 1px var(--foreground-dark) dotted;
     text-transform: uppercase;
     font-weight: normal;
 }
@@ -374,7 +384,7 @@ p {
     margin-block: 0.75em;
 }
 time {
-    color: var(--foreground-secondary);
+    color: var(--foreground-dark);
 }
 a {
     position: relative;
@@ -398,7 +408,7 @@ a {
 code, pre {
     color: var(--foreground);
     background-color: var(--background);
-    border: 1px var(--border) solid;
+    border: 1px var(--foreground-dark) solid;
 }
 code {
     padding-inline: 2px;
@@ -408,7 +418,7 @@ th, td {
     padding-inline: 0.5em;
     padding-block: 0.25em;
 
-    border-color: var(--border);
+    border-color: var(--foreground-dark);
 }
 
 
@@ -431,40 +441,41 @@ dl.tags {
 }
 
 .index {
-    padding-inline: 0.5em;
-    padding-block-start: calc(var(--header-height) + 0.5em);
-    padding-block-end: 0.5em;
+    max-width: revert;
 
-    background: var(--panel);
+    padding-block: var(--space-h);
 
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-h);
+}
 
-    box-shadow: var(--box-shadow-top);
+.index > section {
+    padding: 0.5em;
 
-    > section {
-        margin-block-end: 0.5em;
-        padding: 0.5em;
+    background: var(--panel-dark);
 
-        background: var(--panel-dark);
+    border-radius: 8px;
+    box-shadow:
+        0px 0px 0px 1px var(--panel-bright),
+        var(--box-shadow-in);
 
-        border-radius: 8px;
-        box-shadow:
-            0px 0px 0px 1px var(--panel-bright),
-            var(--box-shadow-in);
-
-        h2 {
-            margin-block-start: 0;
-        }
+    h2 {
+        margin-block-start: 0;
     }
 }
 
+.cards {
+    margin-inline: var(--space-m);
+    gap: var(--space-m);
+}
 .card {
     position: relative;
 
     overflow: clip;
 
     border-radius: 4px;
+    box-shadow: revert;
 
     figure > * {
         width: 100%;
@@ -478,7 +489,6 @@ dl.tags {
             inset: 0;
         }
     }
-
 }
 .card::after {
     content: "";
@@ -581,8 +591,7 @@ a.big {
     margin-inline: auto;
 
     .branding-container, .mark-container {
-
-        filter: drop-shadow(0 -0.75px 0.25px #fffb) drop-shadow(0 0.75px 0.25px #000b);
+        filter: var(--filter-out);
     }
 
     .branding-container {
@@ -633,8 +642,6 @@ a.big {
 
     /* this is absolutely sized instead of relatively sized */
     .serial-container {
-        grid-column: 1 / -1;
-
         width: fit-content;
         margin-inline: auto;
 
@@ -647,8 +654,7 @@ a.big {
         background: #00000000;
 
         border-radius: 8px;
-        box-shadow: inset 0px 0px 4px 0px #00000080,
-        0px 1px 1px 0px #ffffff80;
+        box-shadow: var(--box-shadow-in-l);
     }
 
     .serial-label {
@@ -665,8 +671,12 @@ a.big {
         color: #222222;
         border-radius: 4px;
         box-shadow:
-            inset 0px 0px 1px 1px #fff,
-            0px 1px 2px 0px #000000;
+            inset 0px 0px 1px 1px oklch(from #dddddd calc(l + 0.1) c h),
+            0px 1px 2px 0px var(--shadow);
+    }
+
+    .serial-sticker-image, .serial-sticker-label {
+        filter: blur(0.1px);
     }
 
     .serial-sticker-image {
@@ -674,12 +684,12 @@ a.big {
         height: 8px;
 
         background-image: repeating-linear-gradient(90deg,
-                black,
-                black 1px,
+                currentColor,
+                currentColor 1px,
                 transparent 1px,
                 transparent 2px,
-                black 2px,
-                black 4px,
+                currentColor 2px,
+                currentColor 4px,
                 transparent 4px,
                 transparent 5px);
     }
@@ -695,9 +705,7 @@ a.big {
     :root {
         --header-padding-inline: 0.5rem;
     }
-    body > header p {
-        display: none;
-    }
+
     body > header > nav {
         flex: 1 1 auto;
         ul {
@@ -716,7 +724,7 @@ a.big {
     }
 
     .cards {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0px, 50%))
     }
 
     section.info,
@@ -740,7 +748,7 @@ a.big {
         content: "bet you never seen a website hold up at this width before. freak";
         display: block;
         font-size: 0.5em;
-        color: var(--foreground-secondary);
+        color: var(--foreground-dark);
     }
     h2 {
         font-size: 1.25em;

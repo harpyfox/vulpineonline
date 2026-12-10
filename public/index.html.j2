@@ -117,7 +117,8 @@
         {{ macros.header() }}
     </header>
 
-    <main class="index">
+    <main>
+    <article class="index">
         {# <section id="reel" class="carousel">
             <h2>Reel</h2>
 
@@ -186,6 +187,99 @@
             <h2 id="animation">Animation</h2>
             <div class="cards">
                 {{ cards([ "role:Animation", "role:Lead Animation" ]) }}
+
+                                <style>
+@keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% {background-position: 0 0; }
+}
+.skeleton {
+    --skeleton-base: var(--panel, #333333);
+    --skeleton-highlight: var(--panel-bright, #4d4d4d);
+    --skeleton-background: var(--panel-dark, #1b1b1b);
+    --shimmer: linear-gradient(
+        90deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 37%,
+        var(--skeleton-base) 63%
+    );
+
+    color: var(--skeleton-background);
+    header > figure > *,
+    h3,
+    > p,
+    footer > p {
+        background: var(--shimmer);
+        background-size: 400% 100%;
+        animation: shimmer 1.5s ease-out infinite;
+    }
+    header {
+        overflow: hidden;
+    }
+    figure {
+        width: revert;
+    }
+    header > figure > * {
+        border-radius: 8px;
+        line-height: 1;
+        text-align: center;
+        text-transform: uppercase;
+        align-content: center;
+    }
+    header > figure > *::before {
+        font-size: 3em;
+        font-weight: bold;
+    }
+    h3 {
+        overflow: hidden;
+        white-space: nowrap;
+        margin-inline: revert;
+        border-bottom: revert;
+        border-radius: 8px;
+    }
+    > p {
+        margin-inline: revert;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+    footer > p {
+        margin-inline: revert;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        time {
+            color: inherit;
+        }
+    }
+}
+.skeleton::after {
+    content: revert;
+}
+.skeleton.freeze {
+    --skeleton-base: #808080;
+    header > figure > *,
+    h3,
+    > p,
+    footer > p {
+        animation: revert;
+    }
+}
+                </style>
+                <div class="card skeleton" onclick="this.classList.toggle('freeze')" style="cursor: pointer">
+                    <header>
+                        <figure>
+                            <img src="fuck AI" width="128" height="128" alt="fuck AI">
+                        </figure>
+                        <h3>and fuck skeletons</h3>
+                    </header>
+                    <p>tasteless blunder of a design pattern that, somehow, tells you even less than a fucking spinner</p>
+                    <footer>
+                        <p>
+                            <time>cunt</time>
+                        </p>
+                    </footer>
+
+                </div>
+
             </div>
         </section>
 
@@ -203,9 +297,13 @@
                     </div>
                     <p>You are this website's</p>
                     <p style="text-align: center;"><strong>1,000,000th</strong> visitor!</p>
-                    <img width="32" height="32" src="img/ladybug32.png">
+                    <img id="noreward" width="32" height="32" src="img/ladybug32.png" style="z-index: 500; transform-origin: top;">
                     <p style="text-align: center; margin-top: auto;">There is no reward.</p>
-                    <button style="width: 128px;"><span>OK</span></button>
+                    <button
+                        style="width: 128px;"
+                        onclick="let c=this.getAttribute('click')??0;c++;this.setAttribute('click', c);document.getElementById('noreward').style.transform=`scale(${100+(c*10)}%)`;">
+                        <span>OK</span>
+                    </button>
                 </div>
 
                 {# <article class="card">
@@ -289,6 +387,8 @@
 
 
                 </div>
+
+
             </div>
         </section>
 
@@ -440,6 +540,8 @@
                 </ol>
             </section>
         </section>
+
+    </article>
 
     </main>
 

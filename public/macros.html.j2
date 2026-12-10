@@ -14,8 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 
-<link rel="stylesheet" href="/layout.css" type="text/css">
-<link rel="stylesheet" href="/print.css" media="print" type="text/css">
+<link rel="stylesheet" href="/base.css" type="text/css">
 
 {% if stylesheet %}
 <link rel="stylesheet" href="{{ stylesheet }}" type="text/css" title="Page Style">
@@ -23,8 +22,7 @@
 {% else %}
 <link rel="stylesheet" href="/default.css" media="screen" type="text/css" title="Default">
 {% endif %}
-<link rel="alternate stylesheet" href="/layout.css" type="text/css" title="Layout Only">
-<link rel="alternate stylesheet" href="/print.css" type="text/css" title="Print Friendly">
+<link rel="alternate stylesheet" href="/base.css" type="text/css" title="Layout Only">
 
 {% if icon is defined %}
 {% set favicon = icon %}

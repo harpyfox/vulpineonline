@@ -17,6 +17,7 @@
         <article>
 
             <header>
+                {% block header %}
                 {{ macros.figure_img(image) }}
                 <h2>{{ title }}</h2>
                 <p>{{ description }}</p>
@@ -44,16 +45,16 @@
                     <dd>{{ client }}</dd>
                 </dl>
                 {% endif %}
+                {% endblock%}
             </header>
 
-            {% block content required %}
-            {% endblock %}
+            <div class="content">
+                {% block content required %}
+                {% endblock %}
+            </div>
 
             <footer>
                 {% block footer %}
-                <p>
-                    &nbsp;
-                </p>
                 {% endblock %}
             </footer>
         </article>
