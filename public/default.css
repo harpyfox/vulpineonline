@@ -100,7 +100,7 @@
         0px 0px 1px 0px var(--shadow-l);
 
     --text-shadow-in:
-        0px 0.5px 0.1px var(var(--highlight-l)),
+        0px 0.5px 0.1px var(--highlight-l),
         0px -0.5px 0.5px var(--shadow-l);
     --filter-in:
         drop-shadow(0px 1px 0.5px var(--highlight-l))
